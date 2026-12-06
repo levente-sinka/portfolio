@@ -165,6 +165,7 @@
 
         /* Hero buttons: Refined compact padding and typography for mobile */
         main section:first-of-type .pt-2.flex a,
+        main section:first-of-type .pt-2.flex button,
         main section:first-of-type a[href="#contact"].bg-\[\#001744\],
         main section:first-of-type a[href*="wa.me"] {
           padding: 12px 16px !important;
@@ -187,8 +188,8 @@
   <body class="bg-white text-[#001744] antialiased">
 
     <!-- TOP BAR SUB-HEADER (Tommy Hilfiger Deep Navy & Crisp Typography) -->
-    <div class="w-full bg-[#001744] text-white py-2.5 px-6 border-b border-[#000c24]">
-      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs tracking-[0.24em] font-semibold uppercase text-neutral-200 gap-2">
+    <div class="w-full bg-[#001744] text-white py-2.5 border-b border-[#000c24]">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-2">
         <div class="flex items-center gap-2.5">
           <!-- Dot Accent -->
           <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
@@ -204,7 +205,7 @@
 
     <!-- MAIN NAVIGATION -->
     <header class="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-neutral-200 shadow-2xs transition-all">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-4 sm:gap-8">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4 lg:gap-6">
         
         <!-- Brand Wordmark -->
         <a href="#" class="flex items-center gap-2 sm:gap-3 text-base sm:text-xl font-serif tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#001744] font-bold whitespace-nowrap shrink-0 hover:text-[#cc0c2f] transition-colors group">
@@ -212,7 +213,7 @@
         </a>
 
         <!-- Desktop Navigation Links (Bold, Wide Tracking, Tommy Underline) -->
-        <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-xs tracking-[0.18em] uppercase font-semibold text-neutral-800">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[11px] lg:text-xs tracking-[0.14em] lg:tracking-[0.18em] uppercase font-semibold text-neutral-800">
           <a href="#recent-projects" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Recent Projects</a>
           <a href="#about" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">About</a>
           <a href="#reels" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Reels &amp; Video</a>
@@ -221,10 +222,10 @@
         </nav>
 
         <!-- CTA & Quick Call Actions -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <a
             href="tel:+36202689010"
-            class="editorial-btn hidden lg:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold tracking-wider text-[#001744] border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-all rounded-none whitespace-nowrap"
+            class="editorial-btn hidden xl:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold tracking-wider text-[#001744] border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-all rounded-none whitespace-nowrap"
             title="Instant phone call"
           >
             <svg class="w-3.5 h-3.5 text-[#cc0c2f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -235,14 +236,14 @@
 
           <a
             href="#contact"
-            class="editorial-btn inline-flex items-center justify-center px-4 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm whitespace-nowrap"
+            class="editorial-btn inline-flex items-center justify-center px-5 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm whitespace-nowrap"
           >
             Inquire
           </a>
 
           <button
             id="mobileNavToggle"
-            class="md:hidden p-2 text-[#001744] hover:text-[#cc0c2f] focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center -mr-1"
+            class="md:hidden p-2 text-[#001744] hover:text-[#cc0c2f] focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Toggle Navigation Menu"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -254,7 +255,7 @@
       </div>
 
       <!-- Mobile Nav Drawer -->
-      <div id="mobileNavMenu" class="hidden md:hidden border-t border-neutral-200 bg-white px-5 py-5 space-y-3.5 text-xs uppercase tracking-wider text-[#001744] font-semibold shadow-xl">
+      <div id="mobileNavMenu" class="hidden md:hidden border-t border-neutral-200 bg-white px-6 py-6 space-y-3.5 text-xs uppercase tracking-wider text-[#001744] font-semibold shadow-xl">
         <a href="#recent-projects" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">Recent Projects</a>
         <a href="#about" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">About</a>
         <a href="#reels" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">Reels &amp; Video</a>
@@ -277,7 +278,7 @@
     <main>
       <!-- HERO EDITORIAL BANNER (Tommy Hilfiger Campaign Editorial Style) -->
       <section class="relative pt-8 pb-12 sm:pt-12 sm:pb-16 md:pt-20 md:pb-24 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6] fade-in-section">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             <!-- Left Editorial Text -->
@@ -299,12 +300,13 @@
 
               <!-- Hero Direct Actions (Tommy High-Contrast Rectangular Buttons) -->
               <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-                <a
-                  href="#contact"
-                  class="editorial-btn w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center"
+                <button
+                  type="button"
+                  onclick="openCallRequestModal()"
+                  class="editorial-btn w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center cursor-pointer"
                 >
-                  Claim a 45-Min Pilot Shoot
-                </a>
+                  Request a Discovery Call
+                </button>
                 
                 <a
                   href="https://wa.me/36202689010?text=Hello%20Levente,%20I'm%20interested%20in%20a%20pilot%20shoot%20for%20my%20venue."
@@ -360,7 +362,7 @@
 
       <!-- RECENT PROJECTS SECTION (Tommy Hilfiger Clean Collection Showcase) -->
       <section id="recent-projects" class="py-20 sm:py-28 bg-[#f5f6f9] text-[#001744] border-b border-neutral-200 fade-in-section">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 space-y-10 sm:space-y-12">
           
           <!-- Heading with Tommy Signature Ribbon Accent -->
           <div class="text-center space-y-3 reveal-on-scroll">
@@ -549,7 +551,7 @@
 
       <!-- ABOUT ME SECTION (Levente Sinka - Hospitality Visual Production) -->
       <section id="about" class="py-20 sm:py-28 bg-white border-b border-neutral-200 relative overflow-hidden fade-in-section">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
             <!-- Left Column: Editorial Portrait in Tommy Architectural Frame -->
@@ -593,55 +595,53 @@
                     </div>
                   </div>
 
-                  <!-- Location & Discipline Badge -->
-                  <div class="absolute top-3.5 left-3.5 z-10 bg-[#001744]/90 backdrop-blur-md px-3 py-1.5 rounded-none border border-white/20 text-[10px] font-mono tracking-wider uppercase text-white shadow-sm">
-                    Visual Director · Ghent, Belgium
-                  </div>
-
-                  <div class="absolute bottom-3.5 right-3.5 z-10 bg-white text-[#001744] border border-neutral-300 px-3 py-1 text-[10px] font-mono tracking-wider uppercase font-bold rounded-none shadow-sm flex items-center gap-1.5">
-                    <span>SL Photography</span>
-                    <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
-                  </div>
-
                 </div>
               </div>
             </div>
 
             <!-- Right Column: Editorial Bio & Credentials -->
             <div class="lg:col-span-7 space-y-6 reveal-on-scroll reveal-delay-1">
-              <div class="inline-flex items-center gap-2.5 text-xs tracking-[0.25em] uppercase text-[#001744] font-bold">
-                <span class="w-2 h-2 bg-[#cc0c2f]"></span>
-                <span>About the Creator</span>
+              <div class="inline-flex flex-wrap items-center gap-2.5 text-xs tracking-[0.25em] uppercase text-[#001744] font-bold">
+                <span class="w-2 h-2 bg-[#cc0c2f] shrink-0"></span>
+                <span>Photographer &amp; Videographer</span>
                 <span aria-hidden="true" class="text-neutral-400">·</span>
-                <span>Levente Sinka</span>
+                <span>Ghent, Belgium</span>
               </div>
 
               <h2 class="text-3xl sm:text-5xl font-serif text-[#001744] font-normal leading-[1.18] [text-wrap:balance]">
-                Photo and video that sell the <span class="italic text-[#cc0c2f]">experience</span> of your space.
+                Every place has a <span class="italic text-[#cc0c2f]">character</span>. I help bring it to life.
               </h2>
 
               <div class="space-y-4 text-sm sm:text-base text-neutral-700 font-normal leading-relaxed">
                 <p>
-                  I'm a photographer and videographer working with hospitality venues and real estate. I'm based in Ghent, where I study International Business Management at Artevelde University. I think about what your content needs to achieve, not just how it looks.
+                  I'm Levente, a photographer and videographer based in Ghent, Belgium. I work with restaurants, cafés, bars, boutique hotels and other hospitality businesses to create photography and video that bring their spaces, food and atmosphere to life.
                 </p>
                 <p>
-                  Quick shoots, no disruption to your staff or guests. The final edited photos and videos arrive on your phone within 3 to 4 days. You run the business. I make sure it looks undeniable on screen.
+                  I'm drawn to the details that make a place memorable, the light in a room, the craft behind a dish, the atmosphere of a busy bar and the small moments that give a venue its character.
+                </p>
+                <p>
+                  My approach goes beyond simply making things look good. I take the time to understand each business, its identity and what its content needs to achieve. From the initial planning to the final delivery, I work directly with you to create visuals that feel authentic and serve a clear purpose across your website and social media.
                 </p>
               </div>
 
               <!-- Key Credentials & Principles (Clean Tommy Retail Card Framing) -->
-              <div class="pt-4 flex flex-col sm:grid sm:grid-cols-3 gap-4 border-t border-neutral-300 text-xs">
-                <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                  <div class="font-serif text-lg font-bold text-[#001744]">High-Retention Reels</div>
-                  <p class="text-[12px] text-neutral-600 leading-normal">Dynamic 9:16 short-form video and spatial photography designed specifically to stop the scroll and drive direct bookings.</p>
+              <div class="pt-5 border-t border-neutral-300 space-y-3.5">
+                <div class="text-[11px] uppercase tracking-[0.22em] font-bold text-[#cc0c2f]">
+                  How I Approach Every Project
                 </div>
-                <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                  <div class="font-serif text-lg font-bold text-[#001744]">Natural Lighting</div>
-                  <p class="text-[12px] text-neutral-600 leading-normal">Preserving authentic ambient mood with balanced soft bounce fill.</p>
-                </div>
-                <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                  <div class="font-serif text-lg font-bold text-[#001744]">3–4 Day Delivery</div>
-                  <p class="text-[12px] text-neutral-600 leading-normal">Color-graded, press-ready, and mobile-delivered master files.</p>
+                <div class="flex flex-col sm:grid sm:grid-cols-3 gap-4 text-xs">
+                  <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
+                    <div class="font-serif text-lg font-bold text-[#001744]">Atmosphere first</div>
+                    <p class="text-[12px] text-neutral-600 leading-normal">Capturing the details, lighting and atmosphere that make your venue unique.</p>
+                  </div>
+                  <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
+                    <div class="font-serif text-lg font-bold text-[#001744]">Created with purpose</div>
+                    <p class="text-[12px] text-neutral-600 leading-normal">Visual content tailored to your brand, audience and marketing goals.</p>
+                  </div>
+                  <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
+                    <div class="font-serif text-lg font-bold text-[#001744]">Personal collaboration</div>
+                    <p class="text-[12px] text-neutral-600 leading-normal">Direct communication and a considered approach from planning to delivery.</p>
+                  </div>
                 </div>
               </div>
 
@@ -682,7 +682,7 @@
         <div class="absolute -top-32 -right-32 w-96 h-96 bg-[#001744] rounded-full blur-3xl opacity-60 pointer-events-none"></div>
         <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-[#cc0c2f] rounded-full blur-3xl opacity-15 pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-12 sm:space-y-16">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 relative z-10 space-y-12 sm:space-y-16">
           
           <!-- Section Heading -->
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-800 pb-8 reveal-on-scroll">
@@ -840,7 +840,7 @@
 
       <!-- HOSPITALITY ARCHIVE (Compact Editorial Filmstrip — Strictly Separated Landscape 3:2 & Portrait 4:5) -->
       <section id="portfolio" class="py-12 sm:py-16 border-b border-neutral-200 bg-[#f8f9fa] fade-in-section">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-7">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 space-y-7">
           
           <!-- Compact Header & Unified Category + Format Filter Toolbar -->
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-200 pb-5 reveal-on-scroll">
@@ -1072,7 +1072,7 @@
 
       <!-- DIRECT CONTACT FORM & CLICK-TO-CALL (Tommy Retail Inquiry Suite) -->
       <section id="contact" class="py-20 border-b border-neutral-200 bg-white fade-in-section">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-14">
           
           <div class="text-center space-y-4 mb-10 reveal-on-scroll">
             <div class="text-xs uppercase tracking-[0.25em] text-[#cc0c2f] font-bold">Direct Booking &amp; Inquiry</div>
@@ -1256,7 +1256,7 @@
 
     <!-- MODERN HIGH-END B2B FOOTER -->
     <footer class="bg-[#00122e] text-white font-sans border-t border-[#000c24]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16">
         
         <!-- Main Footer Grid (3 Columns on Desktop, Stacked on Mobile) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 items-start">
@@ -1364,7 +1364,7 @@
     <div
       id="callRequestModal"
       onclick="if (event.target === this) closeCallRequestModal()"
-      class="fixed inset-0 z-[55] hidden bg-[#000c24]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      class="fixed inset-0 z-[55] hidden bg-[#000c24]/80 backdrop-blur-sm flex items-center justify-center p-5 sm:p-8 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="callModalHeading"
@@ -1505,7 +1505,7 @@
     </div>
 
     <!-- FULLSCREEN LIGHTBOX MODAL (Tommy High-Contrast Minimalist Viewer) -->
-    <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-[#000c24]/98 backdrop-blur-md flex flex-col justify-between p-3.5 sm:p-8 overflow-y-auto">
+    <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-[#000c24]/98 backdrop-blur-md flex flex-col justify-between p-5 sm:p-8 lg:p-10 overflow-y-auto">
       
       <div class="flex items-center justify-between text-white border-b border-neutral-800 pb-3 sm:pb-4 shrink-0">
         <div class="pr-2">
@@ -1523,14 +1523,14 @@
       <!-- Main Visual Stage (Dedicated Dynamic Frame for Vertical 9:16 Reels vs Portrait/Landscape Photos) -->
       <div id="lbVisualWrapper" class="my-auto max-w-5xl mx-auto w-full flex items-center justify-center p-0 relative py-2 sm:py-3">
         
-        <button onclick="navLightbox(-1)" class="z-30 absolute left-1 sm:left-3 p-3 text-white bg-[#001744]/80 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/10" aria-label="Previous">
+        <button onclick="navLightbox(-1)" class="z-30 absolute left-2 sm:left-4 p-3 text-white bg-[#001744]/80 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/10" aria-label="Previous">
           ❮
         </button>
 
         <div id="lbVisualContainer" class="flex items-center justify-center transition-all duration-300">
         </div>
 
-        <button onclick="navLightbox(1)" class="z-30 absolute right-1 sm:right-3 p-3 text-white bg-[#001744]/80 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/10" aria-label="Next">
+        <button onclick="navLightbox(1)" class="z-30 absolute right-2 sm:right-4 p-3 text-white bg-[#001744]/80 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/10" aria-label="Next">
           ❯
         </button>
       </div>
