@@ -118,12 +118,12 @@
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.32s ease, opacity 0.28s ease;
       }
       @media (hover: hover) {
-        button:not(:disabled):not([aria-label="Close Lightbox"]):not(#mobileNavToggle):hover,
+        button:not(:disabled):not([aria-label="Close Lightbox"]):not([aria-label="Close Call Request Form"]):not(#mobileNavToggle):hover,
         .editorial-btn:hover {
           transform: translateY(-2px);
           box-shadow: 0 6px 18px rgba(0, 23, 68, 0.1);
         }
-        button:not(:disabled):not([aria-label="Close Lightbox"]):not(#mobileNavToggle):active,
+        button:not(:disabled):not([aria-label="Close Lightbox"]):not([aria-label="Close Call Request Form"]):not(#mobileNavToggle):active,
         .editorial-btn:active {
           transform: translateY(0) scale(0.985);
         }
@@ -177,7 +177,9 @@
         #contactForm input,
         #contactForm textarea,
         #contact input,
-        #contact textarea {
+        #contact textarea,
+        #callRequestForm input,
+        #callRequestForm textarea {
           font-size: 16px !important;
         }
       }
@@ -1078,24 +1080,23 @@
               Request a Hospitality Proposal
             </h2>
             <p class="text-sm text-neutral-600 max-w-lg mx-auto">
-              Based in <strong>Ghent, Belgium</strong>. Schedule a 15-minute introductory call or submit your project details below.
+              Based in <strong>Ghent, Belgium</strong>. Request a 15-minute introductory call or submit your project details below.
             </p>
 
-            <!-- Primary CTA Button: Book a 15-Min Discovery Call -->
+            <!-- Primary CTA Button: Request a 15-Min Discovery Call -->
             <div class="pt-3 flex justify-center">
-              <a
-                href="https://calendly.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="editorial-btn inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-md text-center group"
-                title="Book a 15-Min Discovery Call"
+              <button
+                type="button"
+                onclick="openCallRequestModal()"
+                class="editorial-btn inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-md text-center group cursor-pointer"
+                title="Request a 15-Min Discovery Call"
               >
                 <svg class="w-4 h-4 text-[#cc0c2f] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span>Book a 15-Min Discovery Call</span>
-                <span class="text-neutral-300 group-hover:translate-x-0.5 transition-transform text-sm">↗</span>
-              </a>
+                <span>Request a 15-Min Discovery Call</span>
+                <span class="text-neutral-300 group-hover:translate-x-0.5 transition-transform text-sm">→</span>
+              </button>
             </div>
 
             <!-- Alternative Direct Contact Options -->
@@ -1134,7 +1135,7 @@
               <p class="text-xs text-neutral-500 font-mono mt-1">Direct message to Levente · Response within 24h</p>
             </div>
 
-            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <form id="contactForm" action="https://formsubmit.co/sinka.levente.photography@gmail.com" method="POST" onsubmit="handleContactSubmit(event)" class="space-y-5">
               <!-- Honeypot anti-spam field -->
               <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -1197,17 +1198,28 @@
                 ></textarea>
               </div>
 
-              <!-- Error / Direct Email Fallback Box -->
-              <div id="formError" class="hidden p-4 bg-[#cc0c2f]/10 border border-[#cc0c2f]/30 text-xs text-[#001744] space-y-2">
-                <p class="font-semibold text-[#cc0c2f]">Could not send automatically right now.</p>
-                <p class="text-neutral-700">You can still deliver this exact inquiry directly via your email app or WhatsApp:</p>
-                <a
-                  id="formMailtoFallback"
-                  href="mailto:sinka.levente.photography@gmail.com"
-                  class="inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
-                >
-                  Open Pre-filled Email →
-                </a>
+              <!-- Error / Activation Notice & Direct Fallback Box -->
+              <div id="formError" class="hidden p-4 bg-[#cc0c2f]/10 border border-[#cc0c2f]/30 text-xs text-[#001744] space-y-2.5">
+                <p id="formErrorTitle" class="font-semibold text-[#cc0c2f]">Could not send automatically right now.</p>
+                <p id="formErrorMessage" class="text-neutral-700 leading-relaxed">You can still deliver this exact inquiry directly via your email app or WhatsApp:</p>
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <a
+                    id="formMailtoFallback"
+                    href="mailto:sinka.levente.photography@gmail.com"
+                    class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
+                  >
+                    Open Pre-filled Email →
+                  </a>
+                  <a
+                    id="formWhatsappFallback"
+                    href="https://wa.me/36202689010"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#001744] text-[#001744] font-bold uppercase tracking-wider text-[11px] hover:bg-[#001744] hover:text-white transition-colors"
+                  >
+                    Send via WhatsApp →
+                  </a>
+                </div>
               </div>
 
               <!-- Field 5: Submit Button -->
@@ -1348,6 +1360,150 @@
     </footer>
 
 
+    <!-- REQUEST A 15-MINUTE CALL MODAL -->
+    <div
+      id="callRequestModal"
+      onclick="if (event.target === this) closeCallRequestModal()"
+      class="fixed inset-0 z-[55] hidden bg-[#000c24]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="callModalHeading"
+    >
+      <div class="relative w-full max-w-lg bg-white border border-neutral-300 shadow-2xl rounded-none p-6 sm:p-10 my-auto">
+        <!-- Close Button -->
+        <button
+          type="button"
+          onclick="closeCallRequestModal()"
+          class="absolute top-3.5 right-3.5 min-w-[40px] min-h-[40px] flex items-center justify-center text-neutral-500 hover:text-[#cc0c2f] text-2xl font-mono transition-colors cursor-pointer"
+          aria-label="Close Call Request Form"
+        >
+          ✕
+        </button>
+
+        <!-- Intro Header -->
+        <div class="space-y-2.5 border-b border-neutral-200 pb-5 mb-6 pr-8">
+          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#cc0c2f] font-bold">
+            <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
+            <span>Prefer a quick chat?</span>
+          </div>
+          <p class="text-sm text-neutral-600 leading-relaxed">
+            Have an idea or a project in mind? Let's have a quick conversation and see how I can help.
+          </p>
+          <div class="pt-2 space-y-1">
+            <h3 id="callModalHeading" class="font-serif text-2xl sm:text-3xl text-[#001744] font-normal tracking-wide uppercase">
+              Request a 15-Minute Call
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+              I'll personally get back to you to arrange a time that works for both of us.
+            </p>
+          </div>
+        </div>
+
+        <!-- Call Request Form -->
+        <form id="callRequestForm" action="https://formsubmit.co/sinka.levente.photography@gmail.com" method="POST" onsubmit="handleCallRequestSubmit(event)" class="space-y-5">
+          <!-- Honeypot anti-spam field -->
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <!-- Field 1: Your name -->
+          <div class="space-y-1.5">
+            <label for="callName" class="text-xs uppercase tracking-widest font-bold text-[#001744] block">
+              Your name <span class="text-[#cc0c2f]">*</span>
+            </label>
+            <input
+              id="callName"
+              name="name"
+              type="text"
+              required
+              placeholder="John Smith"
+              class="w-full px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+            />
+          </div>
+
+          <!-- Field 2: Email address -->
+          <div class="space-y-1.5">
+            <label for="callEmail" class="text-xs uppercase tracking-widest font-bold text-[#001744] block">
+              Email address <span class="text-[#cc0c2f]">*</span>
+            </label>
+            <input
+              id="callEmail"
+              name="email"
+              type="email"
+              required
+              placeholder="john@business.com"
+              class="w-full px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+            />
+          </div>
+
+          <!-- Field 3: General availability -->
+          <div class="space-y-1.5">
+            <label for="callAvailability" class="text-xs uppercase tracking-widest font-bold text-[#001744] block">
+              When would you generally be available? <span class="text-[#cc0c2f]">*</span>
+            </label>
+            <textarea
+              id="callAvailability"
+              name="availability"
+              rows="3"
+              required
+              placeholder="E.g. Tuesday afternoon or Thursday morning..."
+              class="w-full px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none resize-none transition-colors"
+            ></textarea>
+          </div>
+
+          <!-- Error / Direct Fallback Box -->
+          <div id="callFormError" class="hidden p-4 bg-[#cc0c2f]/10 border border-[#cc0c2f]/30 text-xs text-[#001744] space-y-2.5">
+            <p id="callFormErrorTitle" class="font-semibold text-[#cc0c2f]">Could not send automatically right now.</p>
+            <p id="callFormErrorMessage" class="text-neutral-700 leading-relaxed">You can still send this call request directly via email or WhatsApp:</p>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <a
+                id="callMailtoFallback"
+                href="mailto:sinka.levente.photography@gmail.com"
+                class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
+              >
+                Open Pre-filled Email →
+              </a>
+              <a
+                id="callWhatsappFallback"
+                href="https://wa.me/36202689010"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#001744] text-[#001744] font-bold uppercase tracking-wider text-[11px] hover:bg-[#001744] hover:text-white transition-colors"
+              >
+                Send via WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            id="callSubmitBtn"
+            type="submit"
+            class="w-full py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition-all rounded-none shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="callSubmitText">Request a Call</span>
+            <span id="callSubmitArrow">→</span>
+          </button>
+        </form>
+
+        <!-- Success State -->
+        <div id="callRequestSuccess" class="hidden text-center py-6 space-y-4">
+          <div class="text-3xl font-serif text-[#cc0c2f]">Thank You</div>
+          <h4 class="text-xl font-serif font-bold text-[#001744]">Call Request Sent</h4>
+          <p class="text-xs sm:text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
+            I've received your availability and will personally get back to you within 24 hours to confirm a time that works for both of us.
+          </p>
+          <div class="pt-2 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onclick="closeCallRequestModal()"
+              class="inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-bold uppercase tracking-widest text-white bg-[#001744] hover:bg-[#cc0c2f] transition-colors rounded-none cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- FULLSCREEN LIGHTBOX MODAL (Tommy High-Contrast Minimalist Viewer) -->
     <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-[#000c24]/98 backdrop-blur-md flex flex-col justify-between p-3.5 sm:p-8 overflow-y-auto">
       
@@ -1471,16 +1627,19 @@
         if (pBlock) pBlock.style.display = (visiblePortrait > 0) ? '' : 'none';
       }
 
-      // 4. Contact Form Handling (Direct Email Delivery via FormSubmit AJAX + Mailto Fallback)
+      // 4. Contact Form Handling (Direct Email Delivery via FormSubmit AJAX FormData + Email/WhatsApp Fallback)
       async function handleContactSubmit(e) {
         e.preventDefault();
         const form = document.getElementById('contactForm');
         const success = document.getElementById('contactSuccess');
         const errorBox = document.getElementById('formError');
+        const errorTitle = document.getElementById('formErrorTitle');
+        const errorMessage = document.getElementById('formErrorMessage');
         const submitBtn = document.getElementById('formSubmitBtn');
         const submitText = document.getElementById('formSubmitText');
         const submitArrow = document.getElementById('formSubmitArrow');
         const mailtoFallback = document.getElementById('formMailtoFallback');
+        const whatsappFallback = document.getElementById('formWhatsappFallback');
 
         if (!form) return;
 
@@ -1493,41 +1652,53 @@
         if (honey) return; // Spam protection
 
         if (errorBox) errorBox.classList.add('hidden');
+        if (errorTitle) errorTitle.textContent = 'Could not send automatically right now.';
+        if (errorMessage) errorMessage.textContent = 'You can still deliver this exact inquiry directly via your email app or WhatsApp:';
         if (submitBtn) submitBtn.disabled = true;
         if (submitText) submitText.textContent = 'Sending Inquiry...';
         if (submitArrow) submitArrow.textContent = '';
 
-        // Prepare direct mailto fallback URI with all fields prefilled
+        // Prepare direct mailto and WhatsApp fallback URIs with all fields prefilled
+        const plainSummary = `Name / Brand: ${name}\nClient Email: ${email}\nLocation: ${location}\n\nProject Details:\n${description || 'N/A'}`;
         const subject = encodeURIComponent(`New SL Photography Inquiry: ${name} (${location})`);
-        const body = encodeURIComponent(
-          `Name / Brand: ${name}\nClient Email: ${email}\nLocation: ${location}\n\nProject Details:\n${description || 'N/A'}`
-        );
+        const body = encodeURIComponent(plainSummary);
         if (mailtoFallback) {
           mailtoFallback.href = `mailto:sinka.levente.photography@gmail.com?subject=${subject}&body=${body}`;
         }
+        if (whatsappFallback) {
+          whatsappFallback.href = `https://wa.me/36202689010?text=${encodeURIComponent('Hello Levente, new project inquiry:\n\n' + plainSummary)}`;
+        }
 
         try {
+          const payload = new FormData();
+          payload.append('Name / Brand', name);
+          payload.append('email', email);
+          payload.append('_replyto', email);
+          payload.append('Project Location', location);
+          payload.append('Project Description', description || 'No additional description provided.');
+          payload.append('_subject', `New SL Photography Inquiry: ${name} (${location})`);
+          payload.append('_template', 'table');
+          payload.append('_captcha', 'false');
+          payload.append('_url', window.location.href);
+
           const response = await fetch('https://formsubmit.co/ajax/sinka.levente.photography@gmail.com', {
             method: 'POST',
             headers: {
-              'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: JSON.stringify({
-              'Name / Brand': name,
-              'Client Email': email,
-              _replyto: email,
-              'Project Location': location,
-              'Project Description': description || 'No additional description provided.',
-              _subject: `New SL Photography Inquiry: ${name} (${location})`,
-              _template: 'table',
-              _captcha: 'false'
-            })
+            body: payload
           });
 
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || data.success === 'false' || data.success === false) {
-            throw new Error(data.message || 'Submission failed');
+          if (!response.ok || String(data.success) !== 'true') {
+            const msg = String(data.message || 'Submission failed');
+            if (/activat/i.test(msg)) {
+              if (errorTitle) errorTitle.textContent = 'One-time form activation required.';
+              if (errorMessage) {
+                errorMessage.textContent = 'FormSubmit has sent a confirmation email to sinka.levente.photography@gmail.com (please check Inbox & Spam). Click "Activate Form" once, and all inquiries will arrive automatically. In the meantime, you can send this inquiry directly below:';
+              }
+            }
+            throw new Error(msg);
           }
 
           form.reset();
@@ -1549,6 +1720,111 @@
         if (success) success.classList.add('hidden');
         if (errorBox) errorBox.classList.add('hidden');
         if (form) form.classList.remove('hidden');
+      }
+
+      // 4b. Request a 15-Minute Call Modal & Submission Handler
+      function openCallRequestModal() {
+        const modal = document.getElementById('callRequestModal');
+        const form = document.getElementById('callRequestForm');
+        const success = document.getElementById('callRequestSuccess');
+        const errorBox = document.getElementById('callFormError');
+        if (!modal) return;
+        if (success) success.classList.add('hidden');
+        if (errorBox) errorBox.classList.add('hidden');
+        if (form) form.classList.remove('hidden');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const nameInput = document.getElementById('callName');
+        if (nameInput) setTimeout(() => nameInput.focus(), 60);
+      }
+
+      function closeCallRequestModal() {
+        const modal = document.getElementById('callRequestModal');
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      async function handleCallRequestSubmit(e) {
+        e.preventDefault();
+        const form = document.getElementById('callRequestForm');
+        const success = document.getElementById('callRequestSuccess');
+        const errorBox = document.getElementById('callFormError');
+        const errorTitle = document.getElementById('callFormErrorTitle');
+        const errorMessage = document.getElementById('callFormErrorMessage');
+        const submitBtn = document.getElementById('callSubmitBtn');
+        const submitText = document.getElementById('callSubmitText');
+        const submitArrow = document.getElementById('callSubmitArrow');
+        const mailtoFallback = document.getElementById('callMailtoFallback');
+        const whatsappFallback = document.getElementById('callWhatsappFallback');
+
+        if (!form) return;
+
+        const name = (document.getElementById('callName')?.value || '').trim();
+        const email = (document.getElementById('callEmail')?.value || '').trim();
+        const availability = (document.getElementById('callAvailability')?.value || '').trim();
+        const honey = form.querySelector('input[name="_honey"]')?.value || '';
+
+        if (honey) return; // Spam protection
+
+        if (errorBox) errorBox.classList.add('hidden');
+        if (errorTitle) errorTitle.textContent = 'Could not send automatically right now.';
+        if (errorMessage) errorMessage.textContent = 'You can still send this call request directly via email or WhatsApp:';
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitText) submitText.textContent = 'Sending Request...';
+        if (submitArrow) submitArrow.textContent = '';
+
+        const plainSummary = `Type: 15-Minute Discovery Call Request\nName: ${name}\nEmail: ${email}\nGeneral Availability: ${availability}`;
+        const subject = encodeURIComponent(`15-Minute Call Request: ${name}`);
+        const body = encodeURIComponent(plainSummary);
+        if (mailtoFallback) {
+          mailtoFallback.href = `mailto:sinka.levente.photography@gmail.com?subject=${subject}&body=${body}`;
+        }
+        if (whatsappFallback) {
+          whatsappFallback.href = `https://wa.me/36202689010?text=${encodeURIComponent('Hello Levente, I would like to request a 15-minute call:\n\n' + plainSummary)}`;
+        }
+
+        try {
+          const payload = new FormData();
+          payload.append('Request Type', '15-Minute Discovery Call');
+          payload.append('Your Name', name);
+          payload.append('email', email);
+          payload.append('_replyto', email);
+          payload.append('General Availability', availability);
+          payload.append('_subject', `15-Minute Call Request: ${name}`);
+          payload.append('_template', 'table');
+          payload.append('_captcha', 'false');
+          payload.append('_url', window.location.href);
+
+          const response = await fetch('https://formsubmit.co/ajax/sinka.levente.photography@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json'
+            },
+            body: payload
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || String(data.success) !== 'true') {
+            const msg = String(data.message || 'Submission failed');
+            if (/activat/i.test(msg)) {
+              if (errorTitle) errorTitle.textContent = 'One-time form activation required.';
+              if (errorMessage) {
+                errorMessage.textContent = 'FormSubmit has sent a confirmation email to sinka.levente.photography@gmail.com (please check Inbox & Spam). Click "Activate Form" once, and all requests will arrive automatically. In the meantime, you can send it directly below:';
+              }
+            }
+            throw new Error(msg);
+          }
+
+          form.reset();
+          form.classList.add('hidden');
+          if (success) success.classList.remove('hidden');
+        } catch (err) {
+          if (errorBox) errorBox.classList.remove('hidden');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitText) submitText.textContent = 'Request a Call';
+          if (submitArrow) submitArrow.textContent = '→';
+        }
       }
 
       // 5. Fullscreen Lightbox Data & Controls
@@ -1774,9 +2050,13 @@
       }
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') navLightbox(-1);
-        if (e.key === 'ArrowRight') navLightbox(1);
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeCallRequestModal();
+        }
+        const lbOpen = !document.getElementById('lightboxModal')?.classList.contains('hidden');
+        if (lbOpen && e.key === 'ArrowLeft') navLightbox(-1);
+        if (lbOpen && e.key === 'ArrowRight') navLightbox(1);
       });
 
       // Mobile touch swipe gestures for lightbox navigation
