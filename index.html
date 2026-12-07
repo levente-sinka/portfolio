@@ -95,11 +95,23 @@
     </script>
 
     <style>
+      html {
+        overflow-x: clip;
+      }
       body {
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         background-color: #ffffff;
         color: #001744;
-        overflow-x: hidden;
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+      }
+      section[id] {
+        scroll-margin-top: 4.25rem;
+      }
+      @media (min-width: 640px) {
+        section[id] {
+          scroll-margin-top: 5.5rem;
+        }
       }
       ::selection {
         background-color: #001744;
@@ -108,8 +120,10 @@
       .photo-frame svg, .photo-frame img {
         transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      .photo-frame:hover svg, .photo-frame:hover img {
-        transform: scale(1.03);
+      @media (hover: hover) {
+        .photo-frame:hover svg, .photo-frame:hover img {
+          transform: scale(1.03);
+        }
       }
 
       /* Subtle Viewport Fade-In Animation for Landing Page Sections */
@@ -179,6 +193,9 @@
         padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
       }
       @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
         .fade-in-section,
         .reveal-on-scroll {
           opacity: 1 !important;
@@ -186,25 +203,39 @@
           transition: none !important;
           transition-delay: 0s !important;
         }
+        .animate-ping,
+        .animate-pulse {
+          animation: none !important;
+        }
+        .photo-frame img,
+        button,
+        .editorial-btn {
+          transition: none !important;
+        }
       }
 
-      /* Mobile Optimizations (max-width: 768px) */
-      @media (max-width: 768px) {
-        /* Header CTA: Hide top navigation 'INQUIRE' button on mobile (sticky bar handles it) */
-        header .shrink-0 > a[href="#contact"],
-        header a[href="#contact"].bg-\[\#001744\] {
-          display: none !important;
+      /* Dedicated Mobile Refinements (strictly below md:768px — desktop untouched) */
+      @media (max-width: 767px) {
+        /* Responsive fluid editorial typography on smartphones */
+        .hero-mobile-h1 {
+          font-size: clamp(2rem, 8.2vw, 2.75rem);
+          line-height: 1.12;
+        }
+        .section-mobile-h2 {
+          font-size: clamp(1.85rem, 7.2vw, 2.5rem);
+          line-height: 1.15;
         }
 
-        /* Hero buttons: Refined compact padding and typography for mobile */
-        main section:first-of-type .pt-2.flex a,
-        main section:first-of-type .pt-2.flex button,
-        main section:first-of-type a[href="#contact"].bg-\[\#001744\],
-        main section:first-of-type a[href*="wa.me"] {
-          padding: 12px 16px !important;
-          font-size: 11px !important;
-          letter-spacing: 0.12em !important;
-          line-height: 1.25 !important;
+        /* Lighter, snappier scroll reveals on mobile for smoother performance */
+        .fade-in-section,
+        .reveal-on-scroll {
+          transform: translateY(12px);
+          transition-duration: 0.55s;
+        }
+        .reveal-delay-1,
+        .reveal-delay-2,
+        .reveal-delay-3 {
+          transition-delay: 0s;
         }
 
         /* Form iOS optimization: Fixed 16px font size to prevent Safari auto-zoom */
@@ -215,6 +246,13 @@
         #callRequestForm input,
         #callRequestForm textarea {
           font-size: 16px !important;
+        }
+      }
+
+      /* Ultra-compact landscape smartphone adjustment */
+      @media (max-width: 767px) and (max-height: 500px) {
+        #heroShowcaseFrame {
+          max-width: 240px;
         }
       }
     </style>
@@ -308,14 +346,14 @@
   <body class="bg-white text-[#001744] antialiased">
 
     <!-- TOP BAR SUB-HEADER (Tommy Hilfiger Deep Navy & Crisp Typography) -->
-    <div class="w-full bg-[#001744] text-white py-2.5 border-b border-[#000c24]">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-2">
-        <div class="flex items-center gap-2.5">
+    <div class="w-full bg-[#001744] text-white py-1.5 sm:py-2.5 border-b border-[#000c24]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-xs tracking-[0.14em] sm:tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-0.5 sm:gap-2 text-center sm:text-left">
+        <div class="flex items-center justify-center gap-2 sm:gap-2.5">
           <!-- Dot Accent -->
-          <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
+          <span class="w-1.5 h-1.5 bg-[#cc0c2f] shrink-0"></span>
           <span>HOSPITALITY. REAL ESTATE. CONVERSION.</span>
         </div>
-        <div>
+        <div class="hidden sm:block">
           <span class="font-serif italic text-sm sm:text-[15px] tracking-wider text-white/95 normal-case font-normal select-none">
             Visuals by Levente Sinka
           </span>
@@ -325,15 +363,15 @@
 
     <!-- MAIN NAVIGATION -->
     <header class="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-neutral-200 shadow-2xs transition-all">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4 lg:gap-6">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 h-14 sm:h-20 flex items-center justify-between gap-3 sm:gap-4 lg:gap-6">
         
         <!-- Brand Wordmark -->
-        <a href="/" class="flex items-center gap-2 sm:gap-3 text-base sm:text-xl font-serif tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#001744] font-bold whitespace-nowrap shrink-0 hover:text-[#cc0c2f] transition-colors group">
+        <a href="/" class="flex items-center gap-2 sm:gap-3 text-[15px] sm:text-xl font-serif tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#001744] font-bold whitespace-nowrap shrink-0 hover:text-[#cc0c2f] transition-colors group min-h-[44px]">
           <span>SL PHOTOGRAPHY</span>
         </a>
 
         <!-- Desktop Navigation Links (Bold, Wide Tracking, Tommy Underline) -->
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 lg:gap-7 text-[11px] lg:text-xs tracking-[0.14em] lg:tracking-[0.18em] uppercase font-semibold text-neutral-800">
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 lg:gap-7 text-[11px] lg:text-xs tracking-[0.14em] lg:tracking-[0.18em] uppercase font-semibold text-neutral-800">
           <a href="#recent-projects" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Recent Projects</a>
           <a href="#about" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">About</a>
           <a href="#reels" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Reels &amp; Video</a>
@@ -342,7 +380,7 @@
         </nav>
 
         <!-- CTA & Quick Call Actions -->
-        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="tel:+36202689010"
             class="editorial-btn hidden xl:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold tracking-wider text-[#001744] border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-all rounded-none whitespace-nowrap"
@@ -356,74 +394,116 @@
 
           <a
             href="#contact"
-            class="editorial-btn inline-flex items-center justify-center px-5 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm whitespace-nowrap"
+            class="editorial-btn hidden min-[360px]:inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:min-h-0 text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm whitespace-nowrap"
           >
             Inquire
           </a>
 
           <button
             id="mobileNavToggle"
-            class="md:hidden p-2 text-[#001744] hover:text-[#cc0c2f] focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center"
+            type="button"
+            class="lg:hidden -mr-2 p-2 text-[#001744] hover:text-[#cc0c2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#001744] min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            aria-controls="mobileNavMenu"
           >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            <svg id="mobileNavIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="mobileNavIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
       </div>
 
-      <!-- Mobile Nav Drawer -->
-      <div id="mobileNavMenu" class="hidden md:hidden border-t border-neutral-200 bg-white px-6 py-6 space-y-3.5 text-xs uppercase tracking-wider text-[#001744] font-semibold shadow-xl">
-        <a href="#recent-projects" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">Recent Projects</a>
-        <a href="#about" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">About</a>
-        <a href="#reels" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">Reels &amp; Video</a>
-        <a href="#portfolio" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f] border-b border-neutral-100">Hospitality Archive</a>
-        <a href="#contact" class="mobile-nav-link block py-2 px-1 hover:text-[#cc0c2f]">Inquiry &amp; Contact</a>
-        <div class="pt-3 border-t border-neutral-200 space-y-2.5">
-          <a href="tel:+36202689010" class="flex items-center gap-2 py-2 px-1 text-[#cc0c2f] font-semibold">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            <span>Call: +36 20 268 9010</span>
+      <!-- Mobile & Tablet Nav Drawer -->
+      <nav id="mobileNavMenu" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-neutral-200 bg-white/98 backdrop-blur-md px-5 sm:px-10 py-4 max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-2xl safe-pb">
+        <div class="flex flex-col text-[13px] uppercase tracking-[0.16em] text-[#001744] font-semibold">
+          <a href="#recent-projects" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100">
+            <span>Recent Projects</span>
+            <span class="text-neutral-400 text-xs" aria-hidden="true">→</span>
           </a>
-          <a href="mailto:sinka.levente.photography@gmail.com" class="block py-1 px-1 text-xs lowercase text-neutral-600 font-mono break-all">
+          <a href="#about" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100">
+            <span>About</span>
+            <span class="text-neutral-400 text-xs" aria-hidden="true">→</span>
+          </a>
+          <a href="#reels" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100">
+            <span>Reels &amp; Video</span>
+            <span class="text-neutral-400 text-xs" aria-hidden="true">→</span>
+          </a>
+          <a href="#portfolio" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100">
+            <span>Hospitality Archive</span>
+            <span class="text-neutral-400 text-xs" aria-hidden="true">→</span>
+          </a>
+          <a href="#contact" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f]">
+            <span>Inquiry &amp; Contact</span>
+            <span class="text-neutral-400 text-xs" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="pt-4 mt-2 border-t border-neutral-200 space-y-3">
+          <button
+            type="button"
+            onclick="closeMobileNav(); openCallRequestModal();"
+            class="w-full min-h-[48px] px-5 py-3 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] transition-colors rounded-none text-center"
+          >
+            Request a Discovery Call
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="tel:+36202689010" class="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 border border-neutral-300 text-[#001744] text-xs font-semibold uppercase tracking-wider">
+              <svg class="w-4 h-4 text-[#cc0c2f] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>Call</span>
+            </a>
+            <a href="https://wa.me/36202689010" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 border border-neutral-300 text-[#001744] text-xs font-semibold uppercase tracking-wider">
+              <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.1-.183.222-.261.299-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 1.006.896 1.488.987 1.705 1.074.217.087.346.072.476-.072.13-.145.563-.655.714-.88.151-.225.302-.188.508-.112.206.075 1.309.617 1.533.729.224.112.373.167.428.261.055.094.055.547-.089.952z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.977-1.396A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25c-1.636 0-3.15-.472-4.43-1.287l-.317-.201-2.955.828.84-2.87-.207-.33A8.204 8.204 0 013.75 12c0-4.556 3.694-8.25 8.25-8.25s8.25 3.694 8.25 8.25-3.694 8.25-8.25 8.25z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          <a href="mailto:sinka.levente.photography@gmail.com" class="block py-1.5 text-center text-xs lowercase text-neutral-600 font-mono break-all">
             sinka.levente.photography@gmail.com
           </a>
         </div>
-      </div>
+      </nav>
     </header>
 
     <main>
       <!-- HERO EDITORIAL BANNER (Tommy Hilfiger Campaign Editorial Style) -->
-      <section class="relative pt-8 pb-12 sm:pt-12 sm:pb-16 md:pt-20 md:pb-24 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6] fade-in-section">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <section class="relative pt-6 pb-10 sm:pt-12 sm:pb-16 md:pt-20 md:pb-24 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center">
             
             <!-- Left Editorial Text -->
-            <div class="lg:col-span-7 space-y-5 sm:space-y-7 reveal-on-scroll">
-              <div class="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
+            <div class="lg:col-span-7 space-y-4 sm:space-y-7">
+              <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
                 <span class="w-2 h-2 bg-[#cc0c2f] shrink-0"></span>
                 <span>Hospitality &amp; Real Estate Visuals</span>
                 <span aria-hidden="true" class="text-neutral-400">·</span>
                 <span class="text-neutral-600">Ghent, Belgium</span>
               </div>
 
-              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-serif text-[#001744] font-normal leading-[1.14] [text-wrap:balance]">
+              <h1 class="hero-mobile-h1 text-3xl sm:text-5xl lg:text-6xl font-serif text-[#001744] font-normal leading-[1.14] [text-wrap:balance]">
                 Photo and video for places where <span class="italic text-[#cc0c2f]">atmosphere</span> matters.
               </h1>
 
-              <p class="text-sm sm:text-lg text-neutral-700 font-normal leading-relaxed max-w-2xl">
+              <p class="text-[15px] sm:text-lg text-neutral-700 font-normal leading-[1.65] sm:leading-relaxed max-w-2xl">
                 I shoot Reels and interior photos for Airbnbs, cafés and restaurants. Content that shows what your place actually feels like, so more people book and visit.
               </p>
 
               <!-- Hero Direct Actions (Tommy High-Contrast Rectangular Buttons) -->
-              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <div class="pt-1.5 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <button
                   type="button"
                   onclick="openCallRequestModal()"
-                  class="editorial-btn w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center cursor-pointer"
+                  class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center cursor-pointer"
                 >
                   Request a Discovery Call
                 </button>
@@ -432,7 +512,7 @@
                   href="https://wa.me/36202689010?text=Hello%20Levente,%20I'm%20interested%20in%20a%20pilot%20shoot%20for%20my%20venue."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="editorial-btn inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-bold tracking-widest uppercase text-[#001744] bg-white border-2 border-[#001744] hover:bg-[#001744] hover:text-white active:scale-[0.98] transition-all rounded-none text-center shadow-2xs"
+                  class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-[#001744] bg-white border-2 border-[#001744] hover:bg-[#001744] hover:text-white active:scale-[0.98] transition-all rounded-none text-center shadow-2xs"
                 >
                   <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.1-.183.222-.261.299-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 1.006.896 1.488.987 1.705 1.074.217.087.346.072.476-.072.13-.145.563-.655.714-.88.151-.225.302-.188.508-.112.206.075 1.309.617 1.533.729.224.112.373.167.428.261.055.094.055.547-.089.952z"/>
@@ -444,8 +524,8 @@
             </div>
 
             <!-- Right Showcase Frame (4:5 Container with User-Specified Video) -->
-            <div class="lg:col-span-5 flex justify-center w-full reveal-on-scroll reveal-delay-1">
-              <div class="relative w-full max-w-md p-2.5 sm:p-3 bg-white shadow-xl rounded-xl border border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('drink-video-001')">
+            <div class="lg:col-span-5 flex justify-center w-full">
+              <div id="heroShowcaseFrame" class="relative w-full max-w-[330px] sm:max-w-md p-2 sm:p-3 bg-white shadow-xl rounded-xl border border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('drink-video-001')" role="button" tabindex="0" aria-label="Play hospitality reel in fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('drink-video-001');}">
                 
                 <!-- 4:5 Aspect Ratio Container with h-auto and clean visual framing -->
                 <div class="aspect-[4/5] w-full h-auto rounded-xl overflow-hidden relative bg-[#000c24]">
@@ -454,19 +534,26 @@
                   <video
                     id="heroShowcaseVideo"
                     src="./portfolio/public/video-001.mp4"
+                    poster="./portfolio/public/interior-photo-002.jpg"
                     autoplay
                     loop
                     muted
                     playsinline
-                    preload="auto"
+                    preload="metadata"
                     class="absolute inset-0 w-full h-full object-cover rounded-xl"
                   >
                     <source src="./portfolio/public/video-001.mp4" type="video/mp4" />
                     <source src="/portfolio/public/video-001.mp4" type="video/mp4" />
                   </video>
 
-                  <!-- Direct Fullscreen Tap Overlay -->
-                  <div class="absolute inset-0 bg-[#001744]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none rounded-xl z-10">
+                  <!-- Mobile-only subtle fullscreen affordance -->
+                  <div class="md:hidden absolute bottom-3 right-3 z-10 pointer-events-none flex items-center gap-1.5 px-3 py-1.5 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.16em] font-semibold border border-white/20">
+                    <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Watch Reel</span>
+                  </div>
+
+                  <!-- Direct Fullscreen Tap Overlay (Desktop Hover) -->
+                  <div class="hidden md:flex absolute inset-0 bg-[#001744]/30 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center pointer-events-none rounded-xl z-10">
                     <span class="px-5 py-2.5 bg-white text-[#001744] text-xs uppercase font-bold tracking-widest rounded-none shadow-md">
                       Play Fullscreen Reel
                     </span>
@@ -481,24 +568,24 @@
       </section>
 
       <!-- RECENT PROJECTS SECTION (Tommy Hilfiger Clean Collection Showcase) -->
-      <section id="recent-projects" class="py-20 sm:py-28 bg-[#f5f6f9] text-[#001744] border-b border-neutral-200 fade-in-section">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 space-y-10 sm:space-y-12">
+      <section id="recent-projects" class="py-14 sm:py-28 bg-[#f5f6f9] text-[#001744] border-b border-neutral-200 fade-in-section">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-12">
           
           <!-- Heading with Tommy Signature Ribbon Accent -->
-          <div class="text-center space-y-3 reveal-on-scroll">
-            <div class="text-xs tracking-[0.25em] uppercase font-bold text-[#cc0c2f]">
+          <div class="text-center space-y-2.5 sm:space-y-3 reveal-on-scroll">
+            <div class="text-[11px] sm:text-xs tracking-[0.2em] sm:tracking-[0.25em] uppercase font-bold text-[#cc0c2f]">
               Curated Hospitality Portfolios
             </div>
-            <h2 class="text-4xl sm:text-6xl font-serif font-normal text-[#001744] tracking-tight">
+            <h2 class="section-mobile-h2 text-4xl sm:text-6xl font-serif font-normal text-[#001744] tracking-tight [text-wrap:balance]">
               Recent Projects
             </h2>
           </div>
 
           <!-- 3-Column Photo Grid (Sharp Tommy Card Framing) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 lg:gap-10">
             
             <!-- Item 1: Interiors & Design -->
-            <div class="space-y-4 group cursor-pointer reveal-on-scroll" onclick="openLightbox('turners-interior')">
+            <div class="space-y-3 sm:space-y-4 w-full max-w-[390px] md:max-w-none mx-auto group cursor-pointer reveal-on-scroll" onclick="openLightbox('turners-interior')">
               <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border border-neutral-300 relative">
                 
                 <!-- Primary Image Asset requested by user -->
@@ -507,6 +594,7 @@
                   alt="Gastronomy & Details - Food Photo 2"
                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                   referrerpolicy="no-referrer"
                   onerror="this.src='/food-photo-002.jpg'; this.onerror=function(){ this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden'); };"
                 />
@@ -550,7 +638,7 @@
             </div>
 
             <!-- Item 2: Gastronomy & Details -->
-            <div class="space-y-4 group cursor-pointer reveal-on-scroll reveal-delay-1" onclick="openLightbox('turners-coffee')">
+            <div class="space-y-3 sm:space-y-4 w-full max-w-[390px] md:max-w-none mx-auto group cursor-pointer reveal-on-scroll reveal-delay-1" onclick="openLightbox('turners-coffee')">
               <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border border-neutral-300 relative">
                 
                 <!-- Primary Image Asset requested by user -->
@@ -559,6 +647,7 @@
                   alt="Architecture & Facades - Architecture Photo 2"
                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                   referrerpolicy="no-referrer"
                   onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/architetcture-photo-002.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/portfolio/public/architecture-photo-002.jpg'; } else { this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden'); }"
                 />
@@ -604,7 +693,7 @@
             </div>
 
             <!-- Item 3: Atmosphere & Spaces -->
-            <div class="space-y-4 group cursor-pointer reveal-on-scroll reveal-delay-2" onclick="openLightbox('turners-seating')">
+            <div class="space-y-3 sm:space-y-4 w-full max-w-[390px] md:max-w-none mx-auto group cursor-pointer reveal-on-scroll reveal-delay-2" onclick="openLightbox('turners-seating')">
               <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border border-neutral-300 relative">
                 
                 <!-- Primary Image Asset requested by user -->
@@ -613,6 +702,7 @@
                   alt="Atmosphere & Spaces - Interior Photo"
                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                   referrerpolicy="no-referrer"
                   onerror="this.src='/interior-photo-001.jpg'; this.onerror=function(){ this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden'); };"
                 />
@@ -656,20 +746,20 @@
           </div>
 
           <!-- Section Sub-action (Tommy Clean Underline Links) -->
-          <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 text-center">
+          <div class="pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-center">
             <a
               href="#portfolio"
-              class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-bold text-[#001744] hover:text-[#cc0c2f] border-b-2 border-[#001744] pb-1 hover:border-[#cc0c2f] transition-all"
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-[#001744] hover:text-[#cc0c2f] border-b-2 border-[#001744] pb-1 hover:border-[#cc0c2f] transition-all leading-snug"
             >
               <span>Explore Boutique Hotel &amp; Hospitality Series (Ghent, Belgium)</span>
-              <span>→</span>
+              <span class="shrink-0">→</span>
             </a>
             <a
               href="/projects/turners-cafe/"
-              class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-bold text-neutral-700 hover:text-[#cc0c2f] border-b border-neutral-400 pb-1 hover:border-[#cc0c2f] transition-all"
+              class="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-neutral-700 hover:text-[#cc0c2f] border-b border-neutral-400 pb-1 hover:border-[#cc0c2f] transition-all"
             >
               <span>View Turner's Cafe Project</span>
-              <span>→</span>
+              <span class="shrink-0">→</span>
             </a>
           </div>
 
@@ -677,21 +767,22 @@
       </section>
 
       <!-- ABOUT ME SECTION (Levente Sinka - Hospitality Visual Production) -->
-      <section id="about" class="py-20 sm:py-28 bg-white border-b border-neutral-200 relative overflow-hidden fade-in-section">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section id="about" class="py-14 sm:py-28 bg-white border-b border-neutral-200 relative overflow-hidden fade-in-section">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
             
             <!-- Left Column: Editorial Portrait in Tommy Architectural Frame -->
             <div class="lg:col-span-5 flex justify-center reveal-on-scroll">
-              <div class="relative w-full max-w-md p-3 sm:p-4 bg-white shadow-xl rounded-none border border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('about-portrait')">
+              <div class="relative w-full max-w-[300px] sm:max-w-md p-2.5 sm:p-4 bg-white shadow-xl rounded-none border border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('about-portrait')">
                 <div class="aspect-[4/5] w-full rounded-none overflow-hidden relative bg-[#000c24]">
                   
                   <!-- Primary Photographer Portrait Image (photo_of_myself.jpg) -->
                   <img
                     src="./portfolio/public/photo_of_myself.jpg"
                     alt="Levente Sinka — Hospitality Visual Director"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/photo_of_myself.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='./photo_of_myself.jpg'; } else if(this.dataset.tried==='2'){ this.dataset.tried='3'; this.src='/photo_of_myself.jpg'; } else { this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden'); }"
                   />
@@ -727,19 +818,19 @@
             </div>
 
             <!-- Right Column: Editorial Bio & Credentials -->
-            <div class="lg:col-span-7 space-y-6 reveal-on-scroll reveal-delay-1">
-              <div class="inline-flex flex-wrap items-center gap-2.5 text-xs tracking-[0.25em] uppercase text-[#001744] font-bold">
+            <div class="lg:col-span-7 space-y-5 sm:space-y-6 reveal-on-scroll reveal-delay-1">
+              <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
                 <span class="w-2 h-2 bg-[#cc0c2f] shrink-0"></span>
                 <span>Photographer &amp; Videographer</span>
                 <span aria-hidden="true" class="text-neutral-400">·</span>
                 <span>Ghent, Belgium</span>
               </div>
 
-              <h2 class="text-3xl sm:text-5xl font-serif text-[#001744] font-normal leading-[1.18] [text-wrap:balance]">
+              <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-[#001744] font-normal leading-[1.18] [text-wrap:balance]">
                 Every place has a <span class="italic text-[#cc0c2f]">character</span>. I help bring it to life.
               </h2>
 
-              <div class="space-y-4 text-sm sm:text-base text-neutral-700 font-normal leading-relaxed">
+              <div class="space-y-4 text-[15px] sm:text-base text-neutral-700 font-normal leading-[1.7] sm:leading-relaxed">
                 <p>
                   I'm Levente, a photographer and videographer based in Ghent, Belgium. I work with restaurants, cafés, bars, boutique hotels and other hospitality businesses to create photography and video that bring their spaces, food and atmosphere to life.
                 </p>
@@ -752,37 +843,37 @@
               </div>
 
               <!-- Key Credentials & Principles (Clean Tommy Retail Card Framing) -->
-              <div class="pt-5 border-t border-neutral-300 space-y-3.5">
-                <div class="text-[11px] uppercase tracking-[0.22em] font-bold text-[#cc0c2f]">
+              <div class="pt-6 sm:pt-5 border-t border-neutral-300 space-y-4 sm:space-y-3.5">
+                <div class="text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] font-bold text-[#cc0c2f]">
                   How I Approach Every Project
                 </div>
-                <div class="flex flex-col sm:grid sm:grid-cols-3 gap-4 text-xs">
+                <div class="flex flex-col sm:grid sm:grid-cols-3 gap-3.5 sm:gap-4 text-xs">
                   <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                    <h3 class="font-serif text-lg font-bold text-[#001744]">Atmosphere first</h3>
-                    <p class="text-[12px] text-neutral-600 leading-normal">Capturing the details, lighting and atmosphere that make your venue unique.</p>
+                    <h3 class="font-serif text-xl sm:text-lg font-bold text-[#001744]">Atmosphere first</h3>
+                    <p class="text-[13.5px] sm:text-[12px] text-neutral-600 leading-relaxed sm:leading-normal">Capturing the details, lighting and atmosphere that make your venue unique.</p>
                   </div>
                   <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                    <h3 class="font-serif text-lg font-bold text-[#001744]">Created with purpose</h3>
-                    <p class="text-[12px] text-neutral-600 leading-normal">Visual content tailored to your brand, audience and marketing goals.</p>
+                    <h3 class="font-serif text-xl sm:text-lg font-bold text-[#001744]">Created with purpose</h3>
+                    <p class="text-[13.5px] sm:text-[12px] text-neutral-600 leading-relaxed sm:leading-normal">Visual content tailored to your brand, audience and marketing goals.</p>
                   </div>
                   <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                    <h3 class="font-serif text-lg font-bold text-[#001744]">Personal collaboration</h3>
-                    <p class="text-[12px] text-neutral-600 leading-normal">Direct communication and a considered approach from planning to delivery.</p>
+                    <h3 class="font-serif text-xl sm:text-lg font-bold text-[#001744]">Personal collaboration</h3>
+                    <p class="text-[13.5px] sm:text-[12px] text-neutral-600 leading-relaxed sm:leading-normal">Direct communication and a considered approach from planning to delivery.</p>
                   </div>
                 </div>
               </div>
 
               <!-- Signature & Direct CTA -->
-              <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 sm:gap-6">
                 <div>
                   <div class="font-serif italic text-2xl text-[#001744]">Levente Sinka</div>
                   <div class="text-[11px] font-mono tracking-wider uppercase text-[#cc0c2f] font-semibold">Founder &amp; Visual Director, SL Photography</div>
                 </div>
 
-                <div class="flex items-center gap-3">
+                <div class="flex flex-col min-[400px]:flex-row sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                   <a
                     href="#contact"
-                    class="editorial-btn inline-flex items-center justify-center px-7 py-3.5 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm"
+                    class="editorial-btn min-h-[48px] sm:min-h-0 flex-1 sm:flex-none inline-flex items-center justify-center px-6 sm:px-7 py-3.5 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center whitespace-nowrap"
                   >
                     Discuss a Project
                   </a>
@@ -790,7 +881,7 @@
                     href="https://wa.me/36202689010?text=Hello%20Levente,%20I'd%20like%20to%20discuss%20a%20shoot%20for%20my%20property."
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="editorial-btn inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#001744] border-2 border-[#001744] hover:bg-[#001744] hover:text-white transition-colors rounded-none"
+                    class="editorial-btn min-h-[48px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#001744] border-2 border-[#001744] hover:bg-[#001744] hover:text-white transition-colors rounded-none text-center whitespace-nowrap"
                   >
                     <span>WhatsApp</span>
                   </a>
@@ -804,53 +895,58 @@
       </section>
 
       <!-- EXCLUSIVE 9:16 VERTICAL REELS & SHORT-FORM VIDEO (Dedicated Independent Section) -->
-      <section id="reels" class="py-20 sm:py-28 bg-[#000c24] text-white border-b border-[#001744] fade-in-section relative overflow-hidden">
+      <section id="reels" class="py-14 sm:py-28 bg-[#000c24] text-white border-b border-[#001744] fade-in-section relative overflow-hidden">
         <!-- Subtle Atmospheric Ambient Glow -->
         <div class="absolute -top-32 -right-32 w-96 h-96 bg-[#001744] rounded-full blur-3xl opacity-60 pointer-events-none"></div>
         <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-[#cc0c2f] rounded-full blur-3xl opacity-15 pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 relative z-10 space-y-12 sm:space-y-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 relative z-10 space-y-10 sm:space-y-16">
           
           <!-- Section Heading -->
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-800 pb-8 reveal-on-scroll">
-            <div class="space-y-3">
-              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#cc0c2f] font-bold">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-neutral-800 pb-6 sm:pb-8 reveal-on-scroll">
+            <div class="space-y-2.5 sm:space-y-3">
+              <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">
                 <span class="w-2 h-2 bg-[#cc0c2f] rounded-full animate-ping"></span>
                 <span>Short-Form Video Production</span>
               </div>
-              <h2 class="text-3xl sm:text-5xl font-serif text-white font-normal">
+              <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-white font-normal [text-wrap:balance]">
                 Vertical Reels &amp; Spatial Motion
               </h2>
             </div>
-            <p class="text-xs sm:text-sm font-mono text-neutral-400 max-w-md leading-relaxed">
+            <p class="text-[13px] sm:text-sm font-mono text-neutral-300 sm:text-neutral-400 max-w-md leading-relaxed">
               Dynamic 9:16 vertical video mastered for Instagram Reels, TikTok, and direct mobile bookings. High-retention cinematic rhythm.
             </p>
           </div>
 
           <!-- Two 9:16 Video Smartphone Frames Side-by-Side -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-3xl mx-auto py-2">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-3xl mx-auto py-1 sm:py-2">
             
             <!-- Video 1: video-002.mov in Sleek Smartphone Frame -->
-            <div class="flex flex-col items-center space-y-5 reveal-on-scroll">
+            <div class="flex flex-col items-center space-y-4 sm:space-y-5 reveal-on-scroll">
               <div 
-                class="relative w-full max-w-[270px] sm:max-w-[290px] p-3 sm:p-3.5 bg-gradient-to-b from-[#1c2738] via-[#000c24] to-[#001744] rounded-[44px] border-2 border-neutral-600/70 shadow-2xl shadow-black/80 ring-1 ring-white/10 group cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[#cc0c2f]/25"
+                class="relative w-full max-w-[252px] min-[375px]:max-w-[270px] sm:max-w-[290px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#1c2738] via-[#000c24] to-[#001744] rounded-[40px] sm:rounded-[44px] border-2 border-neutral-600/70 shadow-2xl shadow-black/80 ring-1 ring-white/10 group cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[#cc0c2f]/25"
                 onclick="openLightbox('video-002')"
+                role="button"
+                tabindex="0"
+                aria-label="Play Summer Terrace Campaign reel fullscreen"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('video-002');}"
               >
                 <!-- Phone Top Speaker Pill / Island -->
-                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 flex items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
+                <div class="absolute top-3.5 sm:top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 flex items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
                   <span class="w-2 h-2 rounded-full bg-neutral-900 border border-neutral-700"></span>
                   <span class="w-1.5 h-1.5 rounded-full bg-[#cc0c2f]/70"></span>
                 </div>
 
                 <!-- 9:16 Screen Viewport -->
-                <div class="aspect-[9/16] w-full rounded-[32px] overflow-hidden relative bg-black">
+                <div class="aspect-[9/16] w-full rounded-[30px] sm:rounded-[32px] overflow-hidden relative bg-black">
                   <video
                     src="./portfolio/public/video-002.mov"
+                    poster="./portfolio/public/interior-photo-002.jpg"
                     autoplay
                     loop
                     muted
                     playsinline
-                    preload="auto"
+                    preload="metadata"
                     class="w-full h-full object-cover"
                     onerror="this.classList.add('opacity-0'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
                   >
@@ -872,8 +968,14 @@
                     <span class="text-[11px] text-neutral-400 font-sans mt-1">Summer Terrace Campaign</span>
                   </div>
 
-                  <!-- Hover Play Overlay -->
-                  <div class="absolute inset-0 bg-[#001744]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                  <!-- Mobile-only subtle fullscreen affordance -->
+                  <div class="md:hidden absolute bottom-6 right-3 z-20 pointer-events-none flex items-center gap-1 px-2.5 py-1 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.14em] font-semibold border border-white/20">
+                    <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Fullscreen</span>
+                  </div>
+
+                  <!-- Hover Play Overlay (Desktop) -->
+                  <div class="hidden md:flex absolute inset-0 bg-[#001744]/40 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center pointer-events-none">
                     <span class="px-4 py-2 bg-white text-[#001744] text-[11px] uppercase font-bold tracking-widest rounded-none shadow-md flex items-center gap-1.5">
                       <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                       Play Fullscreen
@@ -887,35 +989,40 @@
 
               <!-- Video Details -->
               <div class="text-center space-y-1 max-w-[280px]">
-                <h3 class="text-lg font-serif text-white font-semibold">Summer Terrace Campaign</h3>
+                <h3 class="text-xl sm:text-lg font-serif text-white font-semibold">Summer Terrace Campaign</h3>
                 <div class="text-xs font-mono text-[#cc0c2f] font-semibold">Social Media Reel</div>
-                <p class="text-[12px] text-neutral-300 font-sans leading-relaxed">
+                <p class="text-[13px] sm:text-[12px] text-neutral-300 font-sans leading-relaxed">
                   Showcasing the venue vibe and driving seasonal cocktail sales.
                 </p>
               </div>
             </div>
 
             <!-- Video 2: video-003.mov in Sleek Smartphone Frame -->
-            <div class="flex flex-col items-center space-y-5 reveal-on-scroll reveal-delay-1">
+            <div class="flex flex-col items-center space-y-4 sm:space-y-5 reveal-on-scroll reveal-delay-1">
               <div 
-                class="relative w-full max-w-[270px] sm:max-w-[290px] p-3 sm:p-3.5 bg-gradient-to-b from-[#1c2738] via-[#000c24] to-[#001744] rounded-[44px] border-2 border-neutral-600/70 shadow-2xl shadow-black/80 ring-1 ring-white/10 group cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[#cc0c2f]/25"
+                class="relative w-full max-w-[252px] min-[375px]:max-w-[270px] sm:max-w-[290px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#1c2738] via-[#000c24] to-[#001744] rounded-[40px] sm:rounded-[44px] border-2 border-neutral-600/70 shadow-2xl shadow-black/80 ring-1 ring-white/10 group cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[#cc0c2f]/25"
                 onclick="openLightbox('video-003')"
+                role="button"
+                tabindex="0"
+                aria-label="Play Seasonal Menu Launch reel fullscreen"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('video-003');}"
               >
                 <!-- Phone Top Speaker Pill / Island -->
-                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 flex items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
+                <div class="absolute top-3.5 sm:top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 flex items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
                   <span class="w-2 h-2 rounded-full bg-neutral-900 border border-neutral-700"></span>
                   <span class="w-1.5 h-1.5 rounded-full bg-[#cc0c2f]/70"></span>
                 </div>
 
                 <!-- 9:16 Screen Viewport -->
-                <div class="aspect-[9/16] w-full rounded-[32px] overflow-hidden relative bg-black">
+                <div class="aspect-[9/16] w-full rounded-[30px] sm:rounded-[32px] overflow-hidden relative bg-black">
                   <video
                     src="./portfolio/public/video-003.mov"
+                    poster="./portfolio/public/food-photo-001.jpg"
                     autoplay
                     loop
                     muted
                     playsinline
-                    preload="auto"
+                    preload="metadata"
                     class="w-full h-full object-cover"
                     onerror="this.classList.add('opacity-0'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
                   >
@@ -937,8 +1044,14 @@
                     <span class="text-[11px] text-neutral-400 font-sans mt-1">Seasonal Menu Launch</span>
                   </div>
 
-                  <!-- Hover Play Overlay -->
-                  <div class="absolute inset-0 bg-[#001744]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                  <!-- Mobile-only subtle fullscreen affordance -->
+                  <div class="md:hidden absolute bottom-6 right-3 z-20 pointer-events-none flex items-center gap-1 px-2.5 py-1 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.14em] font-semibold border border-white/20">
+                    <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Fullscreen</span>
+                  </div>
+
+                  <!-- Hover Play Overlay (Desktop) -->
+                  <div class="hidden md:flex absolute inset-0 bg-[#001744]/40 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center pointer-events-none">
                     <span class="px-4 py-2 bg-white text-[#001744] text-[11px] uppercase font-bold tracking-widest rounded-none shadow-md flex items-center gap-1.5">
                       <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                       Play Fullscreen
@@ -952,9 +1065,9 @@
 
               <!-- Video Details -->
               <div class="text-center space-y-1 max-w-[280px]">
-                <h3 class="text-lg font-serif text-white font-semibold">Seasonal Menu Launch</h3>
+                <h3 class="text-xl sm:text-lg font-serif text-white font-semibold">Seasonal Menu Launch</h3>
                 <div class="text-xs font-mono text-[#cc0c2f] font-semibold">Vertical Video Campaign</div>
-                <p class="text-[12px] text-neutral-300 font-sans leading-relaxed">
+                <p class="text-[13px] sm:text-[12px] text-neutral-300 font-sans leading-relaxed">
                   Highlighting culinary craftsmanship to attract premium bookings.
                 </p>
               </div>
@@ -965,51 +1078,53 @@
         </div>
       </section>
 
-      <!-- HOSPITALITY ARCHIVE (Compact Editorial Filmstrip — Strictly Separated Landscape 3:2 & Portrait 4:5) -->
+      <!-- HOSPITALITY ARCHIVE (Mobile Editorial Grid · Desktop Compact Filmstrip — Strictly Separated Landscape 3:2 & Portrait 4:5) -->
       <section id="portfolio" class="py-12 sm:py-16 border-b border-neutral-200 bg-[#f8f9fa] fade-in-section">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 space-y-7">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-7">
           
           <!-- Compact Header & Unified Category + Format Filter Toolbar -->
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-200 pb-5 reveal-on-scroll">
             <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#cc0c2f] font-bold">
+              <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#cc0c2f] font-bold">
                 <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
                 <span>Photography Archive</span>
               </div>
-              <h2 class="text-2xl sm:text-4xl font-serif text-[#001744] font-normal">
+              <h2 class="section-mobile-h2 text-2xl sm:text-4xl font-serif text-[#001744] font-normal [text-wrap:balance]">
                 Selected Hospitality &amp; Culinary Works
               </h2>
             </div>
 
             <!-- Dual Filter Controls: Collection Switcher & Category Filter -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-start sm:items-center gap-2.5 min-w-0 max-w-full">
               
               <!-- Collection Format Tabs -->
-              <div class="inline-flex items-center p-1 bg-white border border-neutral-300 rounded-none text-[11px] shrink-0">
-                <button onclick="filterOrientation('all')" data-orient="all" class="orient-btn px-3 py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none">
-                  All Collections
-                </button>
-                <button onclick="filterOrientation('landscape')" data-orient="landscape" class="orient-btn px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
-                  Website &amp; Brand
-                </button>
-                <button onclick="filterOrientation('portrait')" data-orient="portrait" class="orient-btn px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
-                  Social Media
-                </button>
+              <div class="overflow-x-auto hide-scrollbar whitespace-nowrap max-w-full">
+                <div class="inline-flex items-center p-1 bg-white border border-neutral-300 rounded-none text-[11px] shrink-0">
+                  <button type="button" onclick="filterOrientation('all')" data-orient="all" class="orient-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none">
+                    All Collections
+                  </button>
+                  <button type="button" onclick="filterOrientation('landscape')" data-orient="landscape" class="orient-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
+                    Website &amp; Brand
+                  </button>
+                  <button type="button" onclick="filterOrientation('portrait')" data-orient="portrait" class="orient-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
+                    Social Media
+                  </button>
+                </div>
               </div>
 
               <!-- Category Filter Tabs -->
-              <div class="overflow-x-auto hide-scrollbar whitespace-nowrap">
+              <div class="overflow-x-auto hide-scrollbar whitespace-nowrap max-w-full">
                 <div class="inline-flex items-center gap-1 p-1 bg-white border border-neutral-300 rounded-none text-[11px]">
-                  <button onclick="filterGallery('all')" data-cat="all" class="cat-btn shrink-0 px-3 py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none">
+                  <button type="button" onclick="filterGallery('all')" data-cat="all" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none">
                     All
                   </button>
-                  <button onclick="filterGallery('hotels')" data-cat="hotels" class="cat-btn shrink-0 px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
+                  <button type="button" onclick="filterGallery('hotels')" data-cat="hotels" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
                     Boutique Hotels
                   </button>
-                  <button onclick="filterGallery('gastronomy')" data-cat="gastronomy" class="cat-btn shrink-0 px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
+                  <button type="button" onclick="filterGallery('gastronomy')" data-cat="gastronomy" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
                     Gastronomy
                   </button>
-                  <button onclick="filterGallery('bars')" data-cat="bars" class="cat-btn shrink-0 px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
+                  <button type="button" onclick="filterGallery('bars')" data-cat="bars" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
                     Bars &amp; Lounges
                   </button>
                 </div>
@@ -1018,29 +1133,30 @@
             </div>
           </div>
 
-          <!-- STRIP 1: WEBSITE & BRAND IMAGERY -->
-          <div id="archiveLandscapeBlock" class="space-y-2.5 reveal-on-scroll">
+          <!-- STRIP 1: WEBSITE & BRAND IMAGERY (Single-Column Full-Width Editorial Stack on Mobile · Filmstrip on sm+) -->
+          <div id="archiveLandscapeBlock" class="space-y-3 sm:space-y-2.5 reveal-on-scroll">
             <div id="archiveLandscapeHeader" class="flex items-center justify-between">
-              <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#001744] font-bold flex items-center gap-2">
+              <h3 class="text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#001744] font-bold flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-[#001744]"></span>
                 <span>Website &amp; Brand Imagery</span>
               </h3>
               <div class="hidden sm:flex items-center gap-1.5">
-                <button onclick="scrollArchiveRow('archiveLandscapeRow', -300)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll landscape series left">‹</button>
-                <button onclick="scrollArchiveRow('archiveLandscapeRow', 300)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll landscape series right">›</button>
+                <button type="button" onclick="scrollArchiveRow('archiveLandscapeRow', -300)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll landscape series left">‹</button>
+                <button type="button" onclick="scrollArchiveRow('archiveLandscapeRow', 300)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll landscape series right">›</button>
               </div>
             </div>
 
-            <div id="archiveLandscapeRow" class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1 scroll-smooth">
+            <div id="archiveLandscapeRow" class="grid grid-cols-1 gap-4 sm:flex sm:gap-3.5 sm:overflow-x-auto sm:snap-x sm:snap-mandatory hide-scrollbar pb-1 scroll-smooth">
               
               <!-- L1: interior-photo-003 (3:2) -->
-              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item shrink-0 w-[240px] sm:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('grand-suite-interior')">
+              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('grand-suite-interior')">
                 <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-003.jpg"
                     alt="Luxury Boutique Residence"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/interior-photo-003.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/interior-photo-003.jpg'; }"
                   />
@@ -1048,13 +1164,14 @@
               </div>
 
               <!-- L2: interior-photo-005 (3:2) -->
-              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item shrink-0 w-[240px] sm:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('boutique-suite')">
+              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('boutique-suite')">
                 <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-005.jpg"
                     alt="Heritage Suite Architecture"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/interior-photo-005.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/interior-photo-005.jpg'; }"
                   />
@@ -1062,13 +1179,14 @@
               </div>
 
               <!-- L3: interior-photo-002 (3:2) -->
-              <div data-gallery-cat="bars" data-orient-type="landscape" class="gallery-item shrink-0 w-[240px] sm:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('penthouse-terrace')">
+              <div data-gallery-cat="bars" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('penthouse-terrace')">
                 <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-002.jpg"
                     alt="Rooftop Cocktail Lounge"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/interior-photo-002.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/interior-photo-002.jpg'; }"
                   />
@@ -1076,13 +1194,14 @@
               </div>
 
               <!-- L4: architecture-photo-003 (3:2) -->
-              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item shrink-0 w-[240px] sm:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('heritage-facade-003')">
+              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('heritage-facade-003')">
                 <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/architecture-photo-003.jpg"
                     alt="Classical Heritage Facade"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/architecture-photo-003.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/architecture-photo-003.jpg'; }"
                   />
@@ -1090,13 +1209,14 @@
               </div>
 
               <!-- L5: food-photo-003 (3:2) -->
-              <div data-gallery-cat="gastronomy" data-orient-type="landscape" class="gallery-item shrink-0 w-[240px] sm:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('bistro-table-003')">
+              <div data-gallery-cat="gastronomy" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('bistro-table-003')">
                 <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="/food-photo-003.jpg"
                     alt="Signature Bistro Table"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='./food-photo-003.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='./portfolio/public/food-photo-003.jpg'; }"
                   />
@@ -1106,29 +1226,30 @@
             </div>
           </div>
 
-          <!-- STRIP 2: SOCIAL MEDIA & CAMPAIGN ASSETS -->
-          <div id="archivePortraitBlock" class="space-y-2.5 reveal-on-scroll reveal-delay-1">
+          <!-- STRIP 2: SOCIAL MEDIA & CAMPAIGN ASSETS (2-Column Editorial Grid on Mobile · Filmstrip on sm+) -->
+          <div id="archivePortraitBlock" class="space-y-3 sm:space-y-2.5 reveal-on-scroll reveal-delay-1">
             <div id="archivePortraitHeader" class="flex items-center justify-between">
-              <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#001744] font-bold flex items-center gap-2">
+              <h3 class="text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#001744] font-bold flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
                 <span>Social Media &amp; Campaign Assets</span>
               </h3>
               <div class="hidden sm:flex items-center gap-1.5">
-                <button onclick="scrollArchiveRow('archivePortraitRow', -240)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll portrait series left">‹</button>
-                <button onclick="scrollArchiveRow('archivePortraitRow', 240)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll portrait series right">›</button>
+                <button type="button" onclick="scrollArchiveRow('archivePortraitRow', -240)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll portrait series left">‹</button>
+                <button type="button" onclick="scrollArchiveRow('archivePortraitRow', 240)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll portrait series right">›</button>
               </div>
             </div>
 
-            <div id="archivePortraitRow" class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-1 scroll-smooth">
+            <div id="archivePortraitRow" class="grid grid-cols-2 gap-3 sm:flex sm:gap-3.5 sm:overflow-x-auto sm:snap-x sm:snap-mandatory hide-scrollbar pb-1 scroll-smooth">
               
               <!-- P1: interior-photo-004 (4:5) -->
-              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item shrink-0 w-[165px] sm:w-[195px] snap-start group cursor-pointer" onclick="openLightbox('grand-salon-004')">
+              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('grand-salon-004')">
                 <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-004.jpg"
                     alt="Stately Heritage Residence"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/interior-photo-004.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/interior-photo-004.jpg'; }"
                   />
@@ -1136,13 +1257,14 @@
               </div>
 
               <!-- P2: food-photo-001 (4:5) -->
-              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item shrink-0 w-[165px] sm:w-[195px] snap-start group cursor-pointer" onclick="openLightbox('artisan-table-setting')">
+              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('artisan-table-setting')">
                 <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/food-photo-001.jpg"
                     alt="Signature Gastronomy Staging"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/food-photo-001.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/food-photo-001.jpg'; }"
                   />
@@ -1150,13 +1272,14 @@
               </div>
 
               <!-- P3: interior-photo-001 (4:5) -->
-              <div data-gallery-cat="bars" data-orient-type="portrait" class="gallery-item shrink-0 w-[165px] sm:w-[195px] snap-start group cursor-pointer" onclick="openLightbox('turners-seating')">
+              <div data-gallery-cat="bars" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('turners-seating')">
                 <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-001.jpg"
                     alt="Sunlit Brick Lounge"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/interior-photo-001.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/interior-photo-001.jpg'; }"
                   />
@@ -1164,13 +1287,14 @@
               </div>
 
               <!-- P4: food-photo-002 (4:5) -->
-              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item shrink-0 w-[165px] sm:w-[195px] snap-start group cursor-pointer" onclick="openLightbox('turners-interior')">
+              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('turners-interior')">
                 <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/food-photo-002.jpg"
                     alt="Artisan Cafe Bar & Terrace"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/food-photo-002.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/food-photo-002.jpg'; }"
                   />
@@ -1178,13 +1302,14 @@
               </div>
 
               <!-- P5: architecture-photo-002 (4:5) -->
-              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item shrink-0 w-[165px] sm:w-[195px] snap-start group cursor-pointer" onclick="openLightbox('turners-coffee')">
+              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('turners-coffee')">
                 <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
                   <img
                     src="./portfolio/public/architecture-photo-002.jpg"
                     alt="Heritage Facade Elevation"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                     referrerpolicy="no-referrer"
                     onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src='/portfolio/public/architecture-photo-002.jpg'; } else if(this.dataset.tried==='1'){ this.dataset.tried='2'; this.src='/architecture-photo-002.jpg'; }"
                   />
@@ -1198,41 +1323,41 @@
       </section>
 
       <!-- DIRECT CONTACT FORM & CLICK-TO-CALL (Tommy Retail Inquiry Suite) -->
-      <section id="contact" class="py-20 border-b border-neutral-200 bg-white fade-in-section">
-        <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-14">
+      <section id="contact" class="py-14 sm:py-20 border-b border-neutral-200 bg-white fade-in-section">
+        <div class="max-w-4xl mx-auto px-5 sm:px-10 lg:px-14">
           
-          <div class="text-center space-y-4 mb-10 reveal-on-scroll">
-            <div class="text-xs uppercase tracking-[0.25em] text-[#cc0c2f] font-bold">Direct Booking &amp; Inquiry</div>
-            <h2 class="text-3xl sm:text-5xl font-serif text-[#001744] font-normal">
+          <div class="text-center space-y-3.5 sm:space-y-4 mb-8 sm:mb-10 reveal-on-scroll">
+            <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">Direct Booking &amp; Inquiry</div>
+            <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-[#001744] font-normal [text-wrap:balance]">
               Request a Hospitality Proposal
             </h2>
-            <p class="text-sm text-neutral-600 max-w-lg mx-auto">
+            <p class="text-[15px] sm:text-sm text-neutral-600 max-w-lg mx-auto leading-relaxed">
               Based in <strong>Ghent, Belgium</strong>. Request a 15-minute introductory call or submit your project details below.
             </p>
 
             <!-- Primary CTA Button: Request a 15-Min Discovery Call -->
-            <div class="pt-3 flex justify-center">
+            <div class="pt-2 sm:pt-3 flex justify-center">
               <button
                 type="button"
                 onclick="openCallRequestModal()"
-                class="editorial-btn inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-md text-center group cursor-pointer"
+                class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-md text-center group cursor-pointer"
                 title="Request a 15-Min Discovery Call"
               >
-                <svg class="w-4 h-4 text-[#cc0c2f] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-[#cc0c2f] group-hover:text-white transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <span>Request a 15-Min Discovery Call</span>
-                <span class="text-neutral-300 group-hover:translate-x-0.5 transition-transform text-sm">→</span>
+                <span class="text-neutral-300 group-hover:translate-x-0.5 transition-transform text-sm shrink-0">→</span>
               </button>
             </div>
 
             <!-- Alternative Direct Contact Options -->
-            <div class="pt-2 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-mono font-medium text-[#001744]">
+            <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-6 text-xs font-mono font-medium text-[#001744]">
               <a
                 href="https://wa.me/36202689010?text=Hello%20Levente,%20I'd%20like%20to%20discuss%20a%20shoot%20for%20my%20venue."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="editorial-btn inline-flex items-center gap-2.5 px-4 py-2.5 bg-white border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-colors rounded-none shadow-2xs"
+                class="editorial-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 bg-white border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-colors rounded-none shadow-2xs"
               >
                 <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.1-.183.222-.261.299-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 1.006.896 1.488.987 1.705 1.074.217.087.346.072.476-.072.13-.145.563-.655.714-.88.151-.225.302-.188.508-.112.206.075 1.309.617 1.533.729.224.112.373.167.428.261.055.094.055.547-.089.952z"/>
@@ -1243,18 +1368,18 @@
 
               <a
                 href="mailto:sinka.levente.photography@gmail.com"
-                class="editorial-btn inline-flex items-center gap-2.5 px-4 py-2.5 bg-white border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-colors rounded-none shadow-2xs"
+                class="editorial-btn w-full sm:w-auto min-h-[44px] max-w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 bg-white border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-colors rounded-none shadow-2xs"
               >
                 <svg class="w-4 h-4 text-[#cc0c2f] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span>Email: sinka.levente.photography@gmail.com</span>
+                <span class="break-all sm:break-normal">Email: sinka.levente.photography@gmail.com</span>
               </a>
             </div>
           </div>
 
           <!-- Project Inquiry Form -->
-          <div class="max-w-2xl mx-auto bg-[#f8f9fa] p-6 sm:p-10 rounded-none border border-neutral-300 shadow-md reveal-on-scroll reveal-delay-1">
+          <div class="max-w-2xl mx-auto bg-[#f8f9fa] p-5 sm:p-10 rounded-none border border-neutral-300 shadow-md reveal-on-scroll reveal-delay-1">
             <div class="border-b border-neutral-200 pb-3 mb-6">
               <h3 class="font-serif text-xl sm:text-2xl text-[#001744] font-normal">
                 Project Inquiry Form
@@ -1276,8 +1401,10 @@
                   name="name_or_brand"
                   type="text"
                   required
+                  autocomplete="name"
+                  enterkeyhint="next"
                   placeholder="e.g. Alexander Vance / The Grand Heritage Hotel"
-                  class="w-full px-4 py-3 bg-white border border-neutral-300 focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+                  class="w-full min-h-[48px] px-4 py-3 bg-white border border-neutral-300 focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
                 />
               </div>
 
@@ -1290,9 +1417,14 @@
                   id="formEmail"
                   name="email"
                   type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
                   required
                   placeholder="e.g. alexander@grandheritage.com"
-                  class="w-full px-4 py-3 bg-white border border-neutral-300 focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+                  class="w-full min-h-[48px] px-4 py-3 bg-white border border-neutral-300 focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
                 />
               </div>
 
@@ -1305,9 +1437,11 @@
                   id="formLocation"
                   name="location"
                   type="text"
+                  autocomplete="address-level2"
+                  enterkeyhint="next"
                   required
                   placeholder="e.g. Ghent, Belgium"
-                  class="w-full px-4 py-3 bg-white border border-neutral-300 focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+                  class="w-full min-h-[48px] px-4 py-3 bg-white border border-neutral-300 focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
                 />
               </div>
 
@@ -1333,7 +1467,7 @@
                   <a
                     id="formMailtoFallback"
                     href="mailto:sinka.levente.photography@gmail.com"
-                    class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
+                    class="editorial-btn min-h-[44px] inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
                   >
                     Open Pre-filled Email →
                   </a>
@@ -1342,7 +1476,7 @@
                     href="https://wa.me/36202689010"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#001744] text-[#001744] font-bold uppercase tracking-wider text-[11px] hover:bg-[#001744] hover:text-white transition-colors"
+                    class="editorial-btn min-h-[44px] inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#001744] text-[#001744] font-bold uppercase tracking-wider text-[11px] hover:bg-[#001744] hover:text-white transition-colors"
                   >
                     Send via WhatsApp →
                   </a>
@@ -1353,7 +1487,7 @@
               <button
                 id="formSubmitBtn"
                 type="submit"
-                class="w-full py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition-all rounded-none shadow-sm flex items-center justify-center gap-2"
+                class="w-full min-h-[48px] py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition-all rounded-none shadow-sm flex items-center justify-center gap-2"
               >
                 <span id="formSubmitText">Send Inquiry</span>
                 <span id="formSubmitArrow">→</span>
@@ -1363,13 +1497,13 @@
             <div id="contactSuccess" class="hidden text-center py-8 space-y-4">
               <div class="text-3xl font-serif text-[#cc0c2f]">Thank You</div>
               <h3 class="text-xl font-serif font-bold text-[#001744]">Inquiry Sent Successfully</h3>
-              <p class="text-xs text-neutral-600 max-w-md mx-auto">
-                Your inquiry has been delivered directly to Levente (<span class="font-mono text-[#001744]">sinka.levente.photography@gmail.com</span>). You will receive a tailored response within 24 hours.
+              <p class="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+                Your inquiry has been delivered directly to Levente (<span class="font-mono text-[#001744] break-all">sinka.levente.photography@gmail.com</span>). You will receive a tailored response within 24 hours.
               </p>
               <button
                 type="button"
                 onclick="resetContactForm()"
-                class="inline-flex items-center justify-center px-5 py-2 text-[11px] font-bold uppercase tracking-widest text-[#001744] border border-neutral-300 hover:border-[#001744] bg-white transition-colors rounded-none"
+                class="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-[11px] font-bold uppercase tracking-widest text-[#001744] border border-neutral-300 hover:border-[#001744] bg-white transition-colors rounded-none"
               >
                 Send Another Inquiry
               </button>
@@ -1383,10 +1517,10 @@
 
     <!-- MODERN HIGH-END B2B FOOTER -->
     <footer class="bg-[#00122e] text-white font-sans border-t border-[#000c24]">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
         
         <!-- Main Footer Grid (3 Columns on Desktop, Stacked on Mobile) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 items-start">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8 items-start">
           
           <!-- Column 1: Brand & Subline -->
           <div class="space-y-2.5">
@@ -1396,33 +1530,33 @@
             <p class="text-sm text-neutral-300 leading-relaxed max-w-sm font-normal">
               Hospitality Visual Production · Ghent, Belgium.
             </p>
-            <div class="pt-1 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-neutral-400">
-              <a href="#recent-projects" class="hover:text-white transition-colors">Recent Projects</a>
-              <a href="/projects/turners-cafe/" class="hover:text-white transition-colors">Turner's Cafe</a>
-              <a href="#portfolio" class="hover:text-white transition-colors">Archive</a>
-              <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            <div class="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-400">
+              <a href="#recent-projects" class="py-1.5 sm:py-0 hover:text-white transition-colors">Recent Projects</a>
+              <a href="/projects/turners-cafe/" class="py-1.5 sm:py-0 hover:text-white transition-colors">Turner's Cafe</a>
+              <a href="#portfolio" class="py-1.5 sm:py-0 hover:text-white transition-colors">Archive</a>
+              <a href="#contact" class="py-1.5 sm:py-0 hover:text-white transition-colors">Contact</a>
             </div>
           </div>
 
           <!-- Column 2: Direct Contact (Clean Sans/Mono Clickable Links) -->
-          <div class="space-y-3">
+          <div class="space-y-2 sm:space-y-3">
             <div class="text-xs uppercase tracking-widest text-white font-bold">
               Direct Contact
             </div>
-            <div class="flex flex-col space-y-2.5 text-sm">
+            <div class="flex flex-col space-y-1 sm:space-y-2.5 text-sm">
               <a
                 href="mailto:sinka.levente.photography@gmail.com"
-                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit"
+                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit max-w-full min-h-[44px] sm:min-h-0"
               >
                 <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span class="tracking-tight">sinka.levente.photography@gmail.com</span>
+                <span class="tracking-tight break-all sm:break-normal">sinka.levente.photography@gmail.com</span>
               </a>
 
               <a
                 href="tel:+36202689010"
-                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 font-medium group w-fit"
+                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 font-medium group w-fit min-h-[44px] sm:min-h-0"
               >
                 <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -1433,16 +1567,16 @@
           </div>
 
           <!-- Column 3: Social Links (Instagram, LinkedIn, WhatsApp) -->
-          <div class="space-y-3">
+          <div class="space-y-2 sm:space-y-3">
             <div class="text-xs uppercase tracking-widest text-white font-bold">
               Social &amp; Messaging
             </div>
-            <div class="flex flex-col space-y-2.5 text-sm">
+            <div class="flex flex-col space-y-1 sm:space-y-2.5 text-sm">
               <a
                 href="https://www.instagram.com/sinka.levente.photography/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit"
+                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit min-h-[44px] sm:min-h-0"
                 aria-label="Instagram Profile"
               >
                 <svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -1455,7 +1589,7 @@
                 href="https://www.linkedin.com/in/levente-sinka-b8358b383"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit"
+                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit min-h-[44px] sm:min-h-0"
                 aria-label="LinkedIn Profile"
               >
                 <svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -1468,7 +1602,7 @@
                 href="https://wa.me/36202689010"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit"
+                class="text-white hover:text-neutral-300 transition-colors flex items-center gap-2.5 group w-fit min-h-[44px] sm:min-h-0"
                 aria-label="WhatsApp Chat"
               >
                 <svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -1483,7 +1617,7 @@
         </div>
 
         <!-- Sub-footer -->
-        <div class="border-t border-neutral-800 pt-8 mt-10 sm:mt-12 text-center sm:text-left">
+        <div class="border-t border-neutral-800 pt-7 sm:pt-8 mt-8 sm:mt-12 text-center sm:text-left safe-pb">
           <p class="text-xs text-neutral-400 font-sans tracking-normal">
             © 2026 SL Photography. All rights reserved.
           </p>
@@ -1497,32 +1631,32 @@
     <div
       id="callRequestModal"
       onclick="if (event.target === this) closeCallRequestModal()"
-      class="fixed inset-0 z-[55] hidden bg-[#000c24]/80 backdrop-blur-sm flex items-center justify-center p-5 sm:p-8 overflow-y-auto"
+      class="fixed inset-0 z-[55] hidden bg-[#000c24]/80 backdrop-blur-sm flex items-start sm:items-center justify-center p-3.5 sm:p-8 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="callModalHeading"
     >
-      <div class="relative w-full max-w-lg bg-white border border-neutral-300 shadow-2xl rounded-none p-6 sm:p-10 my-auto">
+      <div class="relative w-full max-w-lg bg-white border border-neutral-300 shadow-2xl rounded-none p-5 sm:p-10 my-auto max-h-[92dvh] overflow-y-auto">
         <!-- Close Button -->
         <button
           type="button"
           onclick="closeCallRequestModal()"
-          class="absolute top-3.5 right-3.5 min-w-[40px] min-h-[40px] flex items-center justify-center text-neutral-500 hover:text-[#cc0c2f] text-2xl font-mono transition-colors cursor-pointer"
+          class="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-500 hover:text-[#cc0c2f] text-2xl font-mono transition-colors cursor-pointer"
           aria-label="Close Call Request Form"
         >
           ✕
         </button>
 
         <!-- Intro Header -->
-        <div class="space-y-2.5 border-b border-neutral-200 pb-5 mb-6 pr-8">
-          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#cc0c2f] font-bold">
+        <div class="space-y-2.5 border-b border-neutral-200 pb-4 sm:pb-5 mb-5 sm:mb-6 pr-10">
+          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">
             <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
             <span>Prefer a quick chat?</span>
           </div>
           <p class="text-sm text-neutral-600 leading-relaxed">
             Have an idea or a project in mind? Let's have a quick conversation and see how I can help.
           </p>
-          <div class="pt-2 space-y-1">
+          <div class="pt-1.5 sm:pt-2 space-y-1">
             <h3 id="callModalHeading" class="font-serif text-2xl sm:text-3xl text-[#001744] font-normal tracking-wide uppercase">
               Request a 15-Minute Call
             </h3>
@@ -1533,7 +1667,7 @@
         </div>
 
         <!-- Call Request Form -->
-        <form id="callRequestForm" action="https://formsubmit.co/sinka.levente.photography@gmail.com" method="POST" onsubmit="handleCallRequestSubmit(event)" class="space-y-5">
+        <form id="callRequestForm" action="https://formsubmit.co/sinka.levente.photography@gmail.com" method="POST" onsubmit="handleCallRequestSubmit(event)" class="space-y-4 sm:space-y-5">
           <!-- Honeypot anti-spam field -->
           <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -1546,9 +1680,11 @@
               id="callName"
               name="name"
               type="text"
+              autocomplete="name"
+              enterkeyhint="next"
               required
               placeholder="John Smith"
-              class="w-full px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+              class="w-full min-h-[48px] px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
             />
           </div>
 
@@ -1561,9 +1697,14 @@
               id="callEmail"
               name="email"
               type="email"
+              inputmode="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
               required
               placeholder="john@business.com"
-              class="w-full px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
+              class="w-full min-h-[48px] px-4 py-3 bg-[#f8f9fa] border border-neutral-300 focus:bg-white focus:border-[#001744] focus:ring-1 focus:ring-[#001744] focus:outline-none text-base sm:text-sm text-[#001744] rounded-none transition-colors"
             />
           </div>
 
@@ -1590,7 +1731,7 @@
               <a
                 id="callMailtoFallback"
                 href="mailto:sinka.levente.photography@gmail.com"
-                class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
+                class="editorial-btn min-h-[44px] inline-flex items-center gap-2 px-4 py-2 bg-[#001744] text-white font-bold uppercase tracking-wider text-[11px] hover:bg-[#cc0c2f] transition-colors"
               >
                 Open Pre-filled Email →
               </a>
@@ -1599,7 +1740,7 @@
                 href="https://wa.me/36202689010"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="editorial-btn inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#001744] text-[#001744] font-bold uppercase tracking-wider text-[11px] hover:bg-[#001744] hover:text-white transition-colors"
+                class="editorial-btn min-h-[44px] inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#001744] text-[#001744] font-bold uppercase tracking-wider text-[11px] hover:bg-[#001744] hover:text-white transition-colors"
               >
                 Send via WhatsApp →
               </a>
@@ -1610,7 +1751,7 @@
           <button
             id="callSubmitBtn"
             type="submit"
-            class="w-full py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition-all rounded-none shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full min-h-[48px] py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] transition-all rounded-none shadow-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             <span id="callSubmitText">Request a Call</span>
             <span id="callSubmitArrow">→</span>
@@ -1628,7 +1769,7 @@
             <button
               type="button"
               onclick="closeCallRequestModal()"
-              class="inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-bold uppercase tracking-widest text-white bg-[#001744] hover:bg-[#cc0c2f] transition-colors rounded-none cursor-pointer"
+              class="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-bold uppercase tracking-widest text-white bg-[#001744] hover:bg-[#cc0c2f] transition-colors rounded-none cursor-pointer"
             >
               Close
             </button>
@@ -1638,45 +1779,38 @@
     </div>
 
     <!-- FULLSCREEN LIGHTBOX MODAL (Tommy High-Contrast Minimalist Viewer) -->
-    <div id="lightboxModal" class="fixed inset-0 z-[60] hidden bg-[#000c24]/98 backdrop-blur-md flex flex-col justify-between p-5 sm:p-8 lg:p-10 overflow-y-auto">
+    <div id="lightboxModal" class="fixed inset-0 h-[100dvh] z-[60] hidden bg-[#000c24]/98 backdrop-blur-md flex flex-col justify-between p-3.5 sm:p-8 lg:p-10 overflow-hidden" role="dialog" aria-modal="true" aria-label="Fullscreen Media Viewer">
       
-      <div class="flex items-center justify-between text-white border-b border-neutral-800 pb-3 sm:pb-4 shrink-0">
-        <div class="pr-2">
-          <span id="lbCategory" class="text-[11px] sm:text-xs uppercase font-mono tracking-widest text-[#cc0c2f] font-bold">Interiors &amp; Design</span>
-          <h3 id="lbTitle" class="text-lg sm:text-2xl font-serif text-white mt-0.5 line-clamp-1">Turner's Cafe Bar &amp; Terrace</h3>
-        </div>
+      <div class="flex items-center justify-end text-white border-b border-neutral-800 pb-2.5 sm:pb-4 shrink-0">
         <div class="flex items-center gap-3 sm:gap-4 shrink-0">
           <span class="hidden sm:inline text-xs font-mono text-neutral-400">ESC to Close</span>
-          <button onclick="closeLightbox()" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-300 hover:text-[#cc0c2f] text-3xl font-mono transition-colors" aria-label="Close Lightbox">
+          <button type="button" onclick="closeLightbox()" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-300 hover:text-[#cc0c2f] text-2xl sm:text-3xl font-mono transition-colors" aria-label="Close Lightbox">
             ✕
           </button>
         </div>
       </div>
 
       <!-- Main Visual Stage (Dedicated Dynamic Frame for Vertical 9:16 Reels vs Portrait/Landscape Photos) -->
-      <div id="lbVisualWrapper" class="my-auto max-w-5xl mx-auto w-full flex items-center justify-center p-0 relative py-2 sm:py-3">
+      <div id="lbVisualWrapper" class="flex-1 min-h-0 max-w-5xl mx-auto w-full flex items-center justify-center p-0 relative py-2 sm:py-3">
         
-        <button onclick="navLightbox(-1)" class="z-30 absolute left-2 sm:left-4 p-3 text-white bg-[#001744]/80 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/10" aria-label="Previous">
+        <button type="button" onclick="navLightbox(-1)" class="z-30 absolute left-1 sm:left-4 p-2.5 sm:p-3 text-white bg-[#001744]/75 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/15" aria-label="Previous">
           ❮
         </button>
 
         <div id="lbVisualContainer" class="flex items-center justify-center transition-all duration-300">
         </div>
 
-        <button onclick="navLightbox(1)" class="z-30 absolute right-2 sm:right-4 p-3 text-white bg-[#001744]/80 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/10" aria-label="Next">
+        <button type="button" onclick="navLightbox(1)" class="z-30 absolute right-1 sm:right-4 p-2.5 sm:p-3 text-white bg-[#001744]/75 hover:bg-[#cc0c2f] backdrop-blur-md rounded-none transition-all min-w-[44px] min-h-[44px] flex items-center justify-center shadow-xl border border-white/15" aria-label="Next">
           ❯
         </button>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 border-t border-neutral-800 pt-3 sm:pt-4 gap-3 sm:gap-4 shrink-0 safe-pb">
-        <div id="lbSpecs" class="font-mono text-neutral-300 text-center sm:text-left text-[11px] sm:text-xs">
-          50mm Lens · f/2.0 · ISO 400 · Ambient &amp; Soft Bounce Flash
-        </div>
-        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 w-full sm:w-auto">
-          <a href="tel:+36202689010" class="text-white hover:text-[#cc0c2f] font-mono font-semibold transition-colors text-center py-1">
+      <div class="flex flex-col sm:flex-row items-center justify-end text-xs text-neutral-400 border-t border-neutral-800 pt-2 sm:pt-4 gap-1.5 sm:gap-4 shrink-0 safe-pb">
+        <div class="flex flex-col min-[480px]:flex-row items-center gap-1.5 sm:gap-4 w-full sm:w-auto justify-end">
+          <a href="tel:+36202689010" class="text-white hover:text-[#cc0c2f] font-mono font-semibold transition-colors text-center min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-2 whitespace-nowrap">
             Direct Call: +36 20 268 9010
           </a>
-          <a href="#contact" onclick="closeLightbox()" class="w-full sm:w-auto px-6 py-3 sm:py-2.5 bg-[#001744] hover:bg-[#cc0c2f] text-white font-bold uppercase tracking-widest rounded-none text-xs border border-white/20 transition-colors text-center active:scale-[0.98]">
+          <a href="#contact" onclick="closeLightbox()" class="w-full min-[480px]:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-5 sm:px-6 py-2.5 bg-[#001744] hover:bg-[#cc0c2f] text-white font-bold uppercase tracking-widest rounded-none text-xs border border-white/20 transition-colors text-center active:scale-[0.98] whitespace-nowrap">
             Inquire Similar Shoot
           </a>
         </div>
@@ -1686,19 +1820,42 @@
 
     <!-- CLIENT SCRIPT -->
     <script>
-      // 1. Mobile Navigation
+      // 1. Mobile Navigation (Accessible Toggle, Icon Swap, Escape & Outside-Tap Dismiss)
       const navToggle = document.getElementById('mobileNavToggle');
       const navMenu = document.getElementById('mobileNavMenu');
+      const navIconOpen = document.getElementById('mobileNavIconOpen');
+      const navIconClose = document.getElementById('mobileNavIconClose');
+
+      function setMobileNavOpen(isOpen) {
+        if (!navToggle || !navMenu) return;
+        navMenu.classList.toggle('hidden', !isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        if (navIconOpen) navIconOpen.classList.toggle('hidden', isOpen);
+        if (navIconClose) navIconClose.classList.toggle('hidden', !isOpen);
+      }
+
+      function closeMobileNav() {
+        setMobileNavOpen(false);
+      }
+
       if (navToggle && navMenu) {
-        navToggle.addEventListener('click', () => {
-          navMenu.classList.toggle('hidden');
+        navToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isCurrentlyHidden = navMenu.classList.contains('hidden');
+          setMobileNavOpen(isCurrentlyHidden);
         });
 
         // Auto-close menu when tapping any navigation link
         navMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
-          link.addEventListener('click', () => {
-            navMenu.classList.add('hidden');
-          });
+          link.addEventListener('click', () => closeMobileNav());
+        });
+
+        // Close mobile menu when tapping outside the header
+        document.addEventListener('click', (e) => {
+          const header = navToggle.closest('header');
+          if (!navMenu.classList.contains('hidden') && header && !header.contains(e.target)) {
+            closeMobileNav();
+          }
         });
       }
 
@@ -1715,9 +1872,9 @@
         currentArchiveOrient = orient;
         document.querySelectorAll('.orient-btn').forEach(btn => {
           if (btn.getAttribute('data-orient') === orient) {
-            btn.className = 'orient-btn px-3 py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none';
+            btn.className = 'orient-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none';
           } else {
-            btn.className = 'orient-btn px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none';
+            btn.className = 'orient-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none';
           }
         });
         applyArchiveFilters();
@@ -1727,9 +1884,9 @@
         currentArchiveCat = cat;
         document.querySelectorAll('.cat-btn').forEach(btn => {
           if (btn.getAttribute('data-cat') === cat) {
-            btn.className = 'cat-btn shrink-0 px-3 py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none';
+            btn.className = 'cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none';
           } else {
-            btn.className = 'cat-btn shrink-0 px-3 py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none';
+            btn.className = 'cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none';
           }
         });
         applyArchiveFilters();
@@ -1862,13 +2019,16 @@
         const success = document.getElementById('callRequestSuccess');
         const errorBox = document.getElementById('callFormError');
         if (!modal) return;
+        closeMobileNav();
         if (success) success.classList.add('hidden');
         if (errorBox) errorBox.classList.add('hidden');
         if (form) form.classList.remove('hidden');
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         const nameInput = document.getElementById('callName');
-        if (nameInput) setTimeout(() => nameInput.focus(), 60);
+        if (nameInput && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          setTimeout(() => nameInput.focus(), 60);
+        }
       }
 
       function closeCallRequestModal() {
@@ -2082,8 +2242,11 @@
       function openLightbox(key) {
         const idx = keysList.indexOf(key);
         if (idx !== -1) currentIndex = idx;
+        closeMobileNav();
+        pauseInlineVideos();
         renderLightboxItem();
         document.getElementById('lightboxModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
       }
 
       function renderLightboxItem() {
@@ -2091,16 +2254,12 @@
         const item = lightboxData[key];
         if (!item) return;
 
-        document.getElementById('lbCategory').textContent = item.category;
-        document.getElementById('lbTitle').textContent = item.title;
-        document.getElementById('lbSpecs').textContent = item.specs;
-
         const container = document.getElementById('lbVisualContainer');
         const isReelOrVertical = item.aspect === '9:16' || key.includes('video') || item.video;
 
         if (item.video && isReelOrVertical) {
-          // Strictly dedicated 9:16 vertical container - NO wide horizontal black bars!
-          container.className = 'relative flex items-center justify-center mx-auto aspect-[9/16] h-[72vh] sm:h-[80vh] w-auto max-w-[92vw] rounded-2xl overflow-hidden shadow-2xl border-2 border-neutral-700/80 bg-black';
+          // Strictly dedicated 9:16 vertical container - adapts cleanly to portrait and landscape viewports
+          container.className = 'relative flex items-center justify-center mx-auto aspect-[9/16] h-full max-h-[64dvh] sm:max-h-[78vh] w-auto max-w-[88vw] rounded-2xl overflow-hidden shadow-2xl border-2 border-neutral-700/80 bg-black';
           container.innerHTML = `
             <video
               src="${item.video}"
@@ -2110,7 +2269,7 @@
               muted
               playsinline
               controls
-              class="w-full h-full object-cover rounded-2xl"
+              class="w-full h-full object-contain bg-black rounded-2xl"
             >
               <source src="${item.video}" type="video/quicktime" />
               <source src="${item.video}" type="video/mp4" />
@@ -2122,47 +2281,42 @@
             </video>
           `;
         } else if (item.aspect === '4:5' || key === 'grand-salon-004' || key === 'artisan-table-setting' || key === 'turners-seating' || key === 'turners-coffee' || key === 'turners-interior') {
-          // Dedicated Portrait Photo Container (4:5)
-          container.className = 'relative flex items-center justify-center mx-auto aspect-[4/5] h-[68vh] sm:h-[75vh] w-auto max-w-[92vw] overflow-hidden shadow-2xl border border-neutral-800 bg-[#000c24] rounded-none';
+          // Dedicated Portrait Photo Container (uncropped true proportion on any viewport/orientation)
+          container.className = 'relative flex items-center justify-center mx-auto max-w-[90vw] sm:max-w-3xl max-h-full overflow-hidden shadow-2xl border border-neutral-800 bg-[#000c24] rounded-none';
           container.innerHTML = `
             <img
               src="${item.image}"
               alt="${item.title}"
-              loading="lazy"
-              class="w-full h-full object-cover rounded-none"
+              decoding="async"
+              class="max-w-[90vw] sm:max-w-3xl max-h-[64dvh] sm:max-h-[75vh] w-auto h-auto object-contain rounded-none"
+              style="max-height: min(100%, 75vh);"
               onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src = this.getAttribute('src').startsWith('/portfolio/public') ? this.getAttribute('src').replace('/portfolio/public', '') : ('/portfolio/public' + (this.getAttribute('src').startsWith('/') ? '' : '/') + this.getAttribute('src')); } else { this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden'); }"
             />
-            <div class="hidden text-center p-8 space-y-3">
-              <div class="text-xs uppercase tracking-[0.25em] font-mono text-[#cc0c2f] font-bold">${item.category}</div>
-              <div class="text-3xl font-serif text-white">${item.title}</div>
-              <p class="text-xs text-neutral-300 max-w-lg mx-auto leading-relaxed">${item.desc}</p>
+            <div class="hidden text-center p-8">
+              <div class="text-xs font-mono text-neutral-400">Preview unavailable</div>
             </div>
           `;
         } else if (item.image) {
-          // Dedicated Landscape Photo Container (3:2)
-          container.className = 'relative flex items-center justify-center mx-auto aspect-[3/2] w-full max-w-3xl sm:max-w-4xl max-h-[60vh] sm:max-h-[72vh] overflow-hidden shadow-2xl border border-neutral-800 bg-[#000c24] rounded-none';
+          // Dedicated Landscape Photo Container (uncropped true proportion on any viewport/orientation)
+          container.className = 'relative flex items-center justify-center mx-auto max-w-[92vw] sm:max-w-4xl max-h-full overflow-hidden shadow-2xl border border-neutral-800 bg-[#000c24] rounded-none';
           container.innerHTML = `
             <img
               src="${item.image}"
               alt="${item.title}"
-              loading="lazy"
-              class="w-full h-full object-cover rounded-none"
+              decoding="async"
+              class="max-w-[92vw] sm:max-w-4xl max-h-[64dvh] sm:max-h-[74vh] w-auto h-auto object-contain rounded-none"
+              style="max-height: min(100%, 74vh);"
               onerror="if(!this.dataset.tried){ this.dataset.tried='1'; this.src = this.getAttribute('src').startsWith('/portfolio/public') ? this.getAttribute('src').replace('/portfolio/public', '') : ('/portfolio/public' + (this.getAttribute('src').startsWith('/') ? '' : '/') + this.getAttribute('src')); } else { this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden'); }"
             />
-            <div class="hidden text-center p-8 space-y-3">
-              <div class="text-xs uppercase tracking-[0.25em] font-mono text-[#cc0c2f] font-bold">${item.category}</div>
-              <div class="text-3xl font-serif text-white">${item.title}</div>
-              <p class="text-xs text-neutral-300 max-w-lg mx-auto leading-relaxed">${item.desc}</p>
+            <div class="hidden text-center p-8">
+              <div class="text-xs font-mono text-neutral-400">Preview unavailable</div>
             </div>
           `;
         } else {
           container.className = 'relative flex items-center justify-center p-8 border border-neutral-800 bg-[#000c24] rounded-none';
           container.innerHTML = `
-            <div class="text-center p-8 space-y-3">
-              <div class="text-xs uppercase tracking-[0.25em] font-mono text-[#cc0c2f] font-bold">${item.category}</div>
-              <div class="text-3xl font-serif text-white">${item.title}</div>
-              <p class="text-xs text-neutral-300 max-w-lg mx-auto leading-relaxed">${item.desc}</p>
-              <div class="text-[11px] font-mono text-white/80 pt-2">[ High-Resolution Master 8K Staged ]</div>
+            <div class="text-center p-8">
+              <div class="text-xs font-mono text-neutral-400">Preview unavailable</div>
             </div>
           `;
         }
@@ -2177,13 +2331,16 @@
 
       function closeLightbox() {
         document.getElementById('lightboxModal').classList.add('hidden');
+        document.body.style.overflow = '';
         // Pause any video inside lightbox when closed
         const lbVid = document.querySelector('#lbVisualContainer video');
         if (lbVid) lbVid.pause();
+        resumeVisibleInlineVideos();
       }
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          closeMobileNav();
           closeLightbox();
           closeCallRequestModal();
         }
@@ -2223,21 +2380,80 @@
         }, { passive: true });
       }
 
-      // 6. Hero & 9:16 Showcase Reels Autoplay Reliability
-      const setupAllVideos = () => {
-        document.querySelectorAll('video[autoplay]').forEach((v) => {
+      // 6. Viewport-Aware Video Playback Manager (Mobile Battery & Bandwidth Optimized)
+      const visibleInlineVideos = new Set();
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function pauseInlineVideos() {
+        document.querySelectorAll('main video[autoplay]').forEach((v) => {
+          if (!v.paused) v.pause();
+        });
+      }
+
+      function resumeVisibleInlineVideos() {
+        if (prefersReducedMotion) return;
+        const lbOpen = !document.getElementById('lightboxModal')?.classList.contains('hidden');
+        if (lbOpen) return;
+        visibleInlineVideos.forEach((v) => {
           v.muted = true;
           v.defaultMuted = true;
           v.playsInline = true;
-          if (v.paused) {
-            v.play().catch(() => {});
+          if (v.paused) v.play().catch(() => {});
+        });
+      }
+
+      const initSmartVideoObserver = () => {
+        const inlineVideos = document.querySelectorAll('main video[autoplay]');
+        if (!inlineVideos.length) return;
+
+        inlineVideos.forEach((v) => {
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          if (prefersReducedMotion) {
+            v.removeAttribute('autoplay');
+            v.pause();
           }
         });
+
+        if (prefersReducedMotion) return;
+
+        if ('IntersectionObserver' in window) {
+          const videoObserver = new IntersectionObserver(
+            (entries) => {
+              const lbOpen = !document.getElementById('lightboxModal')?.classList.contains('hidden');
+              entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                  visibleInlineVideos.add(video);
+                  if (!lbOpen && video.paused) {
+                    video.play().catch(() => {});
+                  }
+                } else {
+                  visibleInlineVideos.delete(video);
+                  if (!video.paused) video.pause();
+                }
+              });
+            },
+            { threshold: 0.25 }
+          );
+
+          inlineVideos.forEach((v) => videoObserver.observe(v));
+        } else {
+          inlineVideos.forEach((v) => {
+            visibleInlineVideos.add(v);
+            v.play().catch(() => {});
+          });
+        }
       };
-      setupAllVideos();
-      document.addEventListener('DOMContentLoaded', setupAllVideos);
-      document.addEventListener('touchstart', setupAllVideos, { once: true });
-      document.addEventListener('click', setupAllVideos, { once: true });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSmartVideoObserver);
+      } else {
+        initSmartVideoObserver();
+      }
+      document.addEventListener('touchstart', resumeVisibleInlineVideos, { once: true });
+      document.addEventListener('click', resumeVisibleInlineVideos, { once: true });
 
       // 7. Lightweight Viewport Scroll-Reveal Observer for Sections, Images & Large Text Blocks
       const initFadeInObserver = () => {

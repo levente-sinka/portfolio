@@ -82,15 +82,25 @@
     </script>
 
     <style>
+      html {
+        overflow-x: clip;
+      }
       body {
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         background-color: #ffffff;
         color: #001744;
-        overflow-x: hidden;
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
       }
       ::selection {
         background-color: #001744;
         color: #ffffff;
+      }
+      button, a {
+        touch-action: manipulation;
+      }
+      .safe-pb {
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
       }
       .editorial-btn {
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.32s ease;
@@ -99,6 +109,24 @@
         .editorial-btn:hover {
           transform: translateY(-2px);
           box-shadow: 0 6px 18px rgba(0, 23, 68, 0.1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+        .editorial-btn {
+          transition: none !important;
+        }
+      }
+      @media (max-width: 767px) {
+        .project-mobile-h1 {
+          font-size: clamp(2rem, 8.2vw, 2.75rem);
+          line-height: 1.12;
+        }
+        .project-mobile-h2 {
+          font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+          line-height: 1.16;
         }
       }
     </style>
@@ -148,13 +176,13 @@
   <body class="bg-white text-[#001744] antialiased">
 
     <!-- TOP BAR -->
-    <div class="w-full bg-[#001744] text-white py-2.5 border-b border-[#000c24]">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
+    <div class="w-full bg-[#001744] text-white py-1.5 sm:py-2.5 border-b border-[#000c24]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-xs tracking-[0.14em] sm:tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-0.5 sm:gap-2 text-center sm:text-left">
+        <div class="flex items-center justify-center gap-2 sm:gap-2.5">
+          <span class="w-1.5 h-1.5 bg-[#cc0c2f] shrink-0"></span>
           <span>HOSPITALITY. REAL ESTATE. CONVERSION.</span>
         </div>
-        <div>
+        <div class="hidden sm:block">
           <span class="font-serif italic text-sm sm:text-[15px] tracking-wider text-white/95 normal-case font-normal select-none">
             Visuals by Levente Sinka
           </span>
@@ -164,12 +192,12 @@
 
     <!-- MAIN NAVIGATION -->
     <header class="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-neutral-200 shadow-2xs transition-all">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between gap-4 lg:gap-6">
-        <a href="/" class="flex items-center gap-2 sm:gap-3 text-base sm:text-xl font-serif tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#001744] font-bold whitespace-nowrap shrink-0 hover:text-[#cc0c2f] transition-colors">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 h-14 sm:h-20 flex items-center justify-between gap-3 sm:gap-4 lg:gap-6">
+        <a href="/" class="flex items-center gap-2 sm:gap-3 text-[15px] sm:text-xl font-serif tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#001744] font-bold whitespace-nowrap shrink-0 hover:text-[#cc0c2f] transition-colors min-h-[44px]">
           <span>SL PHOTOGRAPHY</span>
         </a>
 
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 lg:gap-7 text-[11px] lg:text-xs tracking-[0.14em] lg:tracking-[0.18em] uppercase font-semibold text-neutral-800">
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 lg:gap-7 text-[11px] lg:text-xs tracking-[0.14em] lg:tracking-[0.18em] uppercase font-semibold text-neutral-800">
           <a href="/#recent-projects" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Recent Projects</a>
           <a href="/#about" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">About</a>
           <a href="/#reels" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Reels &amp; Video</a>
@@ -177,38 +205,66 @@
           <a href="/#contact" class="hover:text-[#001744] hover:underline underline-offset-8 decoration-2 decoration-[#cc0c2f] transition-all whitespace-nowrap">Inquiry &amp; Contact</a>
         </nav>
 
-        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="/#contact"
-            class="editorial-btn inline-flex items-center justify-center px-5 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm whitespace-nowrap"
+            class="editorial-btn hidden min-[360px]:inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 min-h-[40px] sm:min-h-0 text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm whitespace-nowrap"
           >
             Inquire
           </a>
+
+          <button
+            id="projectNavToggle"
+            type="button"
+            class="lg:hidden -mr-2 p-2 text-[#001744] hover:text-[#cc0c2f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#001744] min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            aria-controls="projectNavMenu"
+          >
+            <svg id="projectNavIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="projectNavIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile & Tablet Nav Drawer -->
+      <nav id="projectNavMenu" aria-label="Mobile Navigation" class="hidden lg:hidden border-t border-neutral-200 bg-white/98 backdrop-blur-md px-5 sm:px-10 py-4 max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-2xl safe-pb">
+        <div class="flex flex-col text-[13px] uppercase tracking-[0.16em] text-[#001744] font-semibold">
+          <a href="/" class="flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100"><span>Home</span><span class="text-neutral-400 text-xs" aria-hidden="true">→</span></a>
+          <a href="/#recent-projects" class="flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100"><span>Recent Projects</span><span class="text-neutral-400 text-xs" aria-hidden="true">→</span></a>
+          <a href="/#about" class="flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100"><span>About</span><span class="text-neutral-400 text-xs" aria-hidden="true">→</span></a>
+          <a href="/#reels" class="flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100"><span>Reels &amp; Video</span><span class="text-neutral-400 text-xs" aria-hidden="true">→</span></a>
+          <a href="/#portfolio" class="flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f] border-b border-neutral-100"><span>Hospitality Archive</span><span class="text-neutral-400 text-xs" aria-hidden="true">→</span></a>
+          <a href="/#contact" class="flex items-center justify-between min-h-[48px] px-1 hover:text-[#cc0c2f]"><span>Inquiry &amp; Contact</span><span class="text-neutral-400 text-xs" aria-hidden="true">→</span></a>
+        </div>
+      </nav>
     </header>
 
     <main>
       <!-- PROJECT HEADER -->
-      <section class="pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6]">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 space-y-6">
-          <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.2em] font-semibold text-neutral-600 flex items-center gap-2">
-            <a href="/" class="hover:text-[#cc0c2f] transition-colors">Home</a>
+      <section class="pt-8 pb-10 sm:pt-14 sm:pb-16 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-5 sm:space-y-6">
+          <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-neutral-600 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="/" class="py-1 sm:py-0 hover:text-[#cc0c2f] transition-colors">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/#recent-projects" class="hover:text-[#cc0c2f] transition-colors">Recent Projects</a>
+            <a href="/#recent-projects" class="py-1 sm:py-0 hover:text-[#cc0c2f] transition-colors">Recent Projects</a>
             <span aria-hidden="true">/</span>
             <span class="text-[#001744]">Turner's Cafe Bar &amp; Terrace</span>
           </nav>
 
-          <div class="max-w-3xl space-y-4">
-            <div class="inline-flex items-center gap-2 text-xs tracking-[0.24em] uppercase text-[#cc0c2f] font-bold">
-              <span class="w-2 h-2 bg-[#cc0c2f]"></span>
+          <div class="max-w-3xl space-y-3.5 sm:space-y-4">
+            <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs tracking-[0.18em] sm:tracking-[0.24em] uppercase text-[#cc0c2f] font-bold">
+              <span class="w-2 h-2 bg-[#cc0c2f] shrink-0"></span>
               <span>Hospitality Interior &amp; Coffee Series</span>
             </div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-serif text-[#001744] font-normal leading-[1.14]">
+            <h1 class="project-mobile-h1 text-3xl sm:text-5xl lg:text-6xl font-serif text-[#001744] font-normal leading-[1.14] [text-wrap:balance]">
               Turner's Cafe Bar &amp; Terrace
             </h1>
-            <p class="text-sm sm:text-lg text-neutral-700 leading-relaxed">
+            <p class="text-[15px] sm:text-lg text-neutral-700 leading-[1.65] sm:leading-relaxed">
               A cohesive hospitality photography series created to show both the architectural warmth of the dining space and the craft behind daily service—combining wide landscape imagery for web banners with vertical 4:5 frames tailored for Instagram and campaign storytelling.
             </p>
           </div>
@@ -216,13 +272,14 @@
       </section>
 
       <!-- LEAD LANDSCAPE PHOTOGRAPH -->
-      <section class="py-14 sm:py-20 bg-white border-b border-neutral-200">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 space-y-12">
-          <figure class="space-y-4">
+      <section class="py-10 sm:py-20 bg-white border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-10 sm:space-y-12">
+          <figure class="space-y-3.5 sm:space-y-4">
             <div class="aspect-[3/2] w-full bg-[#000c24] border border-neutral-300 overflow-hidden shadow-md">
               <img
                 src="/portfolio/public/interior-photo-002.jpg"
                 alt="Main dining room of Turner's Cafe Bar &amp; Terrace featuring exposed brick arch, illuminated logo, blue velvet banquette, burnt-orange armchairs, and glass globe chandeliers"
+                fetchpriority="high"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -233,48 +290,49 @@
           </figure>
 
           <!-- PROJECT DETAILS & DELIVERABLES -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
             <div class="lg:col-span-7 space-y-4">
-              <h2 class="text-2xl sm:text-4xl font-serif text-[#001744] font-normal">
+              <h2 class="project-mobile-h2 text-2xl sm:text-4xl font-serif text-[#001744] font-normal [text-wrap:balance]">
                 Bringing Interior Atmosphere &amp; Craft Together
               </h2>
-              <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+              <p class="text-[15px] sm:text-base text-neutral-700 leading-[1.7] sm:leading-relaxed">
                 For cafés, bars, and hospitality venues, first impressions happen online long before a guest walks through the door. This shoot was planned to capture the full guest experience across three layers: the architectural overview of the main room, quiet sunlit seating corners, and close-up service details at the espresso machine.
               </p>
-              <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+              <p class="text-[15px] sm:text-base text-neutral-700 leading-[1.7] sm:leading-relaxed">
                 Color temperature and shadow detail were balanced so the warm brick arches, turquoise banquettes, and glass pendants feel inviting and natural—giving the venue consistent imagery across its website, Google Business Profile, and social channels.
               </p>
             </div>
 
-            <div class="lg:col-span-5 bg-[#f8f9fa] border border-neutral-200 p-6 sm:p-8 space-y-5">
+            <div class="lg:col-span-5 bg-[#f8f9fa] border border-neutral-200 p-5 sm:p-8 space-y-5">
               <h3 class="text-xs uppercase tracking-[0.22em] font-bold text-[#cc0c2f]">
                 Visual Coverage Included
               </h3>
               <dl class="space-y-4 text-sm">
                 <div class="border-b border-neutral-200 pb-3">
                   <dt class="font-serif text-lg font-bold text-[#001744]">Interior Architecture</dt>
-                  <dd class="text-neutral-600 text-xs leading-relaxed mt-1">Wide, distortion-controlled compositions designed for website hero banners, press features, and venue listings.</dd>
+                  <dd class="text-neutral-600 text-[13px] sm:text-xs leading-relaxed mt-1">Wide, distortion-controlled compositions designed for website hero banners, press features, and venue listings.</dd>
                 </div>
                 <div class="border-b border-neutral-200 pb-3">
                   <dt class="font-serif text-lg font-bold text-[#001744]">Atmospheric Corners</dt>
-                  <dd class="text-neutral-600 text-xs leading-relaxed mt-1">Vertical framing highlighting natural window light, upholstery textures, and intimate table settings.</dd>
+                  <dd class="text-neutral-600 text-[13px] sm:text-xs leading-relaxed mt-1">Vertical framing highlighting natural window light, upholstery textures, and intimate table settings.</dd>
                 </div>
                 <div>
                   <dt class="font-serif text-lg font-bold text-[#001744]">Barista &amp; Craft Details</dt>
-                  <dd class="text-neutral-600 text-xs leading-relaxed mt-1">Sensory close-ups of freshly poured espresso, rising steam, and branded stoneware for social campaigns.</dd>
+                  <dd class="text-neutral-600 text-[13px] sm:text-xs leading-relaxed mt-1">Sensory close-ups of freshly poured espresso, rising steam, and branded stoneware for social campaigns.</dd>
                 </div>
               </dl>
             </div>
           </div>
 
           <!-- VERTICAL PAIR: LOUNGE & ESPRESSO -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pt-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pt-2 sm:pt-4">
             <figure class="space-y-3">
               <div class="aspect-[4/5] w-full bg-[#000c24] border border-neutral-300 overflow-hidden shadow-sm">
                 <img
                   src="/portfolio/public/interior-photo-001.jpg"
                   alt="Sunlit corner lounge inside Turner's Cafe Bar &amp; Terrace with exposed red brick archway, velvet wingback chair, and warm globe sconce"
                   loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -289,6 +347,7 @@
                   src="/portfolio/public/food-photo-002.jpg"
                   alt="Fresh espresso pouring from a portafilter into a stoneware Turner's coffee cup with rising steam"
                   loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -301,27 +360,27 @@
       </section>
 
       <!-- CTA SECTION -->
-      <section class="py-16 sm:py-20 bg-[#f5f6f9] border-b border-neutral-200">
-        <div class="max-w-3xl mx-auto px-6 sm:px-10 lg:px-14 text-center space-y-5">
-          <div class="text-xs uppercase tracking-[0.25em] text-[#cc0c2f] font-bold">
+      <section class="py-14 sm:py-20 bg-[#f5f6f9] border-b border-neutral-200">
+        <div class="max-w-3xl mx-auto px-5 sm:px-10 lg:px-14 text-center space-y-4 sm:space-y-5">
+          <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">
             Hospitality Photography in Ghent &amp; Belgium
           </div>
-          <h2 class="text-3xl sm:text-4xl font-serif text-[#001744] font-normal">
+          <h2 class="project-mobile-h2 text-3xl sm:text-4xl font-serif text-[#001744] font-normal [text-wrap:balance]">
             Planning a Visual Refresh for Your Café, Restaurant or Bar?
           </h2>
-          <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+          <p class="text-[15px] sm:text-base text-neutral-700 leading-relaxed">
             Based in Ghent, Belgium, SL Photography works directly with hospitality venues across Flanders and Belgium to produce interior, culinary, and short-form video assets tailored to your brand.
           </p>
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5">
             <a
               href="/#contact"
-              class="editorial-btn inline-flex items-center justify-center px-8 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] transition-all rounded-none shadow-sm"
+              class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-8 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] transition-all rounded-none shadow-sm"
             >
               Request a Project Proposal
             </a>
             <a
               href="/#portfolio"
-              class="editorial-btn inline-flex items-center justify-center px-7 py-4 text-xs font-bold tracking-widest uppercase text-[#001744] bg-white border-2 border-[#001744] hover:bg-[#001744] hover:text-white transition-all rounded-none"
+              class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-4 text-xs font-bold tracking-widest uppercase text-[#001744] bg-white border-2 border-[#001744] hover:bg-[#001744] hover:text-white transition-all rounded-none"
             >
               Back to Full Portfolio
             </a>
@@ -332,17 +391,45 @@
 
     <!-- FOOTER -->
     <footer class="bg-[#00122e] text-white font-sans border-t border-[#000c24]">
-      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-300">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 py-10 sm:py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-300 text-center sm:text-left safe-pb">
         <div>
           <span class="font-bold text-white">SL Photography</span> · Hospitality Photographer &amp; Videographer · Ghent, Belgium
         </div>
         <div class="flex items-center gap-6">
-          <a href="/" class="hover:text-white transition-colors">Home</a>
-          <a href="/#portfolio" class="hover:text-white transition-colors">Portfolio</a>
-          <a href="/#contact" class="hover:text-white transition-colors">Contact</a>
+          <a href="/" class="py-2 sm:py-0 hover:text-white transition-colors">Home</a>
+          <a href="/#portfolio" class="py-2 sm:py-0 hover:text-white transition-colors">Portfolio</a>
+          <a href="/#contact" class="py-2 sm:py-0 hover:text-white transition-colors">Contact</a>
         </div>
       </div>
     </footer>
+
+    <script>
+      const pToggle = document.getElementById('projectNavToggle');
+      const pMenu = document.getElementById('projectNavMenu');
+      const pOpen = document.getElementById('projectNavIconOpen');
+      const pClose = document.getElementById('projectNavIconClose');
+      if (pToggle && pMenu) {
+        const setOpen = (open) => {
+          pMenu.classList.toggle('hidden', !open);
+          pToggle.setAttribute('aria-expanded', String(open));
+          if (pOpen) pOpen.classList.toggle('hidden', open);
+          if (pClose) pClose.classList.toggle('hidden', !open);
+        };
+        pToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(pMenu.classList.contains('hidden'));
+        });
+        document.addEventListener('click', (e) => {
+          const header = pToggle.closest('header');
+          if (!pMenu.classList.contains('hidden') && header && !header.contains(e.target)) {
+            setOpen(false);
+          }
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setOpen(false);
+        });
+      }
+    </script>
 
   </body>
 </html>
