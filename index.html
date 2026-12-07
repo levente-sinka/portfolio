@@ -218,12 +218,14 @@
       @media (max-width: 767px) {
         /* Responsive fluid editorial typography on smartphones */
         .hero-mobile-h1 {
-          font-size: clamp(2rem, 8.2vw, 2.75rem);
-          line-height: 1.12;
+          font-size: clamp(2.25rem, 9.2vw, 3.05rem);
+          line-height: 1.08;
+          letter-spacing: -0.015em;
         }
         .section-mobile-h2 {
-          font-size: clamp(1.85rem, 7.2vw, 2.5rem);
-          line-height: 1.15;
+          font-size: clamp(1.95rem, 7.6vw, 2.65rem);
+          line-height: 1.12;
+          letter-spacing: -0.01em;
         }
 
         /* Lighter, snappier scroll reveals on mobile for smoother performance */
@@ -347,8 +349,8 @@
 
     <!-- TOP BAR SUB-HEADER (Tommy Hilfiger Deep Navy & Crisp Typography) -->
     <div class="w-full bg-[#001744] text-white py-1.5 sm:py-2.5 border-b border-[#000c24]">
-      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-xs tracking-[0.14em] sm:tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-0.5 sm:gap-2 text-center sm:text-left">
-        <div class="flex items-center justify-center gap-2 sm:gap-2.5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 flex flex-row items-center justify-start sm:justify-between text-[10px] sm:text-xs tracking-[0.14em] sm:tracking-[0.22em] font-semibold uppercase text-neutral-200 gap-2 text-left">
+        <div class="flex items-center justify-start gap-2 sm:gap-2.5">
           <!-- Dot Accent -->
           <span class="w-1.5 h-1.5 bg-[#cc0c2f] shrink-0"></span>
           <span>HOSPITALITY. REAL ESTATE. CONVERSION.</span>
@@ -476,34 +478,34 @@
     </header>
 
     <main>
-      <!-- HERO EDITORIAL BANNER (Tommy Hilfiger Campaign Editorial Style) -->
-      <section class="relative pt-6 pb-10 sm:pt-12 sm:pb-16 md:pt-20 md:pb-24 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6]">
+      <!-- HERO EDITORIAL BANNER (Mobile: Asymmetric Editorial Cover · Desktop: Tommy Hilfiger Campaign Split) -->
+      <section class="relative pt-7 pb-12 sm:pt-12 sm:pb-16 md:pt-20 md:pb-24 border-b border-neutral-200 bg-gradient-to-b from-white via-[#f7f8fa] to-[#eef1f6]">
         <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             
             <!-- Left Editorial Text -->
-            <div class="lg:col-span-7 space-y-4 sm:space-y-7">
-              <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
-                <span class="w-2 h-2 bg-[#cc0c2f] shrink-0"></span>
+            <div class="lg:col-span-7 space-y-5 sm:space-y-7 text-left">
+              <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] sm:text-xs tracking-[0.18em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
+                <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-[#cc0c2f] shrink-0"></span>
                 <span>Hospitality &amp; Real Estate Visuals</span>
                 <span aria-hidden="true" class="text-neutral-400">·</span>
                 <span class="text-neutral-600">Ghent, Belgium</span>
               </div>
 
-              <h1 class="hero-mobile-h1 text-3xl sm:text-5xl lg:text-6xl font-serif text-[#001744] font-normal leading-[1.14] [text-wrap:balance]">
-                Photo and video for places where <span class="italic text-[#cc0c2f]">atmosphere</span> matters.
+              <h1 class="hero-mobile-h1 text-3xl sm:text-5xl lg:text-6xl font-serif text-[#001744] font-normal leading-[1.08] sm:leading-[1.14] max-w-[14ch] sm:max-w-none">
+                Photo and video<br class="sm:hidden" /> for places where<br class="sm:hidden" /> <span class="italic text-[#cc0c2f]">atmosphere</span> matters.
               </h1>
 
-              <p class="text-[15px] sm:text-lg text-neutral-700 font-normal leading-[1.65] sm:leading-relaxed max-w-2xl">
+              <p class="text-[15px] sm:text-lg text-neutral-700 font-normal leading-[1.68] sm:leading-relaxed max-w-[34ch] sm:max-w-2xl">
                 I shoot Reels and interior photos for Airbnbs, cafés and restaurants. Content that shows what your place actually feels like, so more people book and visit.
               </p>
 
-              <!-- Hero Direct Actions (Tommy High-Contrast Rectangular Buttons) -->
-              <div class="pt-1.5 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <!-- Hero Direct Actions (Mobile: Asymmetric Primary Block + Editorial Text Action · Desktop: Paired Rectangular Buttons) -->
+              <div class="pt-1 sm:pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-3.5 sm:gap-4">
                 <button
                   type="button"
                   onclick="openCallRequestModal()"
-                  class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center cursor-pointer"
+                  class="editorial-btn w-auto min-h-[48px] inline-flex items-center justify-center px-7 sm:px-8 py-3.5 sm:py-4 text-[11px] sm:text-xs font-bold tracking-[0.18em] sm:tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center cursor-pointer"
                 >
                   Request a Discovery Call
                 </button>
@@ -512,23 +514,24 @@
                   href="https://wa.me/36202689010?text=Hello%20Levente,%20I'm%20interested%20in%20a%20pilot%20shoot%20for%20my%20venue."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 text-xs font-bold tracking-widest uppercase text-[#001744] bg-white border-2 border-[#001744] hover:bg-[#001744] hover:text-white active:scale-[0.98] transition-all rounded-none text-center shadow-2xs"
+                  class="editorial-btn w-auto min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-start sm:justify-center gap-2.5 px-0 sm:px-7 py-2 sm:py-4 text-[11px] sm:text-xs font-bold tracking-[0.16em] sm:tracking-widest uppercase text-[#001744] bg-transparent sm:bg-white border-0 border-b border-[#001744] sm:border-2 sm:border-[#001744] hover:text-[#cc0c2f] hover:border-[#cc0c2f] sm:hover:bg-[#001744] sm:hover:text-white active:scale-[0.98] transition-all rounded-none text-left sm:text-center sm:shadow-2xs"
                 >
                   <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.1-.183.222-.261.299-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 1.006.896 1.488.987 1.705 1.074.217.087.346.072.476-.072.13-.145.563-.655.714-.88.151-.225.302-.188.508-.112.206.075 1.309.617 1.533.729.224.112.373.167.428.261.055.094.055.547-.089.952z"/>
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.977-1.396A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25c-1.636 0-3.15-.472-4.43-1.287l-.317-.201-2.955.828.84-2.87-.207-.33A8.204 8.204 0 013.75 12c0-4.556 3.694-8.25 8.25-8.25s8.25 3.694 8.25 8.25-3.694 8.25-8.25 8.25z"/>
                   </svg>
                   <span>Chat on WhatsApp</span>
+                  <span class="sm:hidden text-xs" aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
 
-            <!-- Right Showcase Frame (4:5 Container with User-Specified Video) -->
-            <div class="lg:col-span-5 flex justify-center w-full">
-              <div id="heroShowcaseFrame" class="relative w-full max-w-[330px] sm:max-w-md p-2 sm:p-3 bg-white shadow-xl rounded-xl border border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('drink-video-001')" role="button" tabindex="0" aria-label="Play hospitality reel in fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('drink-video-001');}">
+            <!-- Right Showcase Frame (Mobile: Right-Anchored Edge-Bleed Editorial Plate · Desktop: 4:5 Framed Showcase) -->
+            <div class="lg:col-span-5 flex flex-col items-end lg:items-center w-full">
+              <div id="heroShowcaseFrame" class="relative w-[88%] -mr-5 sm:mr-0 sm:w-full sm:max-w-md p-0 sm:p-3 bg-transparent sm:bg-white shadow-2xl sm:shadow-xl rounded-none sm:rounded-xl border-0 sm:border sm:border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('drink-video-001')" role="button" tabindex="0" aria-label="Play hospitality reel in fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('drink-video-001');}">
                 
-                <!-- 4:5 Aspect Ratio Container with h-auto and clean visual framing -->
-                <div class="aspect-[4/5] w-full h-auto rounded-xl overflow-hidden relative bg-[#000c24]">
+                <!-- 4:5 Aspect Ratio Container -->
+                <div class="aspect-[4/5] w-full h-auto rounded-none sm:rounded-xl overflow-hidden relative bg-[#000c24]">
                   
                   <!-- Direct MP4 Video Loop (video-001.mp4) Background Layer -->
                   <video
@@ -540,16 +543,16 @@
                     muted
                     playsinline
                     preload="metadata"
-                    class="absolute inset-0 w-full h-full object-cover rounded-xl"
+                    class="absolute inset-0 w-full h-full object-cover rounded-none sm:rounded-xl"
                   >
                     <source src="./portfolio/public/video-001.mp4" type="video/mp4" />
                     <source src="/portfolio/public/video-001.mp4" type="video/mp4" />
                   </video>
 
-                  <!-- Mobile-only subtle fullscreen affordance -->
-                  <div class="md:hidden absolute bottom-3 right-3 z-10 pointer-events-none flex items-center gap-1.5 px-3 py-1.5 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.16em] font-semibold border border-white/20">
-                    <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    <span>Watch Reel</span>
+                  <!-- Mobile-only editorial caption bar tucked bottom-left -->
+                  <div class="md:hidden absolute bottom-3 left-3 z-10 pointer-events-none flex items-center gap-2 px-3 py-1.5 bg-[#000c24]/80 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.18em] font-semibold">
+                    <svg class="w-2.5 h-2.5 fill-current text-[#cc0c2f]" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Showreel · Tap to View</span>
                   </div>
 
                   <!-- Direct Fullscreen Tap Overlay (Desktop Hover) -->
@@ -561,32 +564,36 @@
 
                 </div>
               </div>
+              <!-- Subtle Mobile Editorial Plate Caption aligned with plate left edge -->
+              <div class="sm:hidden w-[88%] -mr-5 pr-5 pt-2.5 text-[11px] font-mono tracking-[0.12em] uppercase text-neutral-500 text-left">
+                01 / Atmosphere in Motion · Ghent
+              </div>
             </div>
 
           </div>
         </div>
       </section>
 
-      <!-- RECENT PROJECTS SECTION (Tommy Hilfiger Clean Collection Showcase) -->
+      <!-- RECENT PROJECTS SECTION (Mobile: Full-Bleed Lead Plate + Staggered Diptych · Desktop: 3-Column Showcase) -->
       <section id="recent-projects" class="py-14 sm:py-28 bg-[#f5f6f9] text-[#001744] border-b border-neutral-200 fade-in-section">
         <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-12">
           
-          <!-- Heading with Tommy Signature Ribbon Accent -->
-          <div class="text-center space-y-2.5 sm:space-y-3 reveal-on-scroll">
+          <!-- Heading (Left-aligned editorial header on mobile · Centered on md+) -->
+          <div class="text-left md:text-center space-y-2 sm:space-y-3 reveal-on-scroll">
             <div class="text-[11px] sm:text-xs tracking-[0.2em] sm:tracking-[0.25em] uppercase font-bold text-[#cc0c2f]">
               Curated Hospitality Portfolios
             </div>
-            <h2 class="section-mobile-h2 text-4xl sm:text-6xl font-serif font-normal text-[#001744] tracking-tight [text-wrap:balance]">
+            <h2 class="section-mobile-h2 text-4xl sm:text-6xl font-serif font-normal text-[#001744] tracking-tight">
               Recent Projects
             </h2>
           </div>
 
-          <!-- 3-Column Photo Grid (Sharp Tommy Card Framing) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8 lg:gap-10">
+          <!-- Editorial 12-Col Asymmetric Spread on Mobile -> Exact 3-Column Grid on md+ -->
+          <div class="grid grid-cols-12 md:grid-cols-3 gap-x-3.5 gap-y-8 md:gap-8 lg:gap-10 items-start">
             
-            <!-- Item 1: Interiors & Design -->
-            <div class="space-y-3 sm:space-y-4 w-full max-w-[390px] md:max-w-none mx-auto group cursor-pointer reveal-on-scroll" onclick="openLightbox('turners-interior')">
-              <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border border-neutral-300 relative">
+            <!-- Item 1: Lead Full-Bleed Plate on Mobile -->
+            <div class="col-span-12 md:col-span-1 -mx-5 md:mx-0 space-y-3 sm:space-y-4 group cursor-pointer reveal-on-scroll" onclick="openLightbox('turners-interior')">
+              <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border-y md:border border-neutral-300 relative">
                 
                 <!-- Primary Image Asset requested by user -->
                 <img
@@ -630,16 +637,17 @@
               </div>
 
               <!-- Caption -->
-              <div class="text-center">
+              <div class="px-5 md:px-0 flex items-baseline justify-between md:block text-left md:text-center">
                 <h3 class="text-2xl font-serif text-[#001744] tracking-wide group-hover:text-[#cc0c2f] transition-colors">
                   Lifestyle &amp; Details
                 </h3>
+                <span class="md:hidden text-[11px] font-mono text-neutral-500">01</span>
               </div>
             </div>
 
-            <!-- Item 2: Gastronomy & Details -->
-            <div class="space-y-3 sm:space-y-4 w-full max-w-[390px] md:max-w-none mx-auto group cursor-pointer reveal-on-scroll reveal-delay-1" onclick="openLightbox('turners-coffee')">
-              <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border border-neutral-300 relative">
+            <!-- Item 2: Narrower Left Column of Asymmetric Staggered Diptych on Mobile -->
+            <div class="col-span-5 md:col-span-1 space-y-2.5 sm:space-y-4 w-full group cursor-pointer reveal-on-scroll reveal-delay-1" onclick="openLightbox('turners-coffee')">
+              <div class="photo-frame aspect-[3/4] md:aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-none md:shadow-sm border-0 md:border md:border-neutral-300 relative">
                 
                 <!-- Primary Image Asset requested by user -->
                 <img
@@ -685,16 +693,17 @@
               </div>
 
               <!-- Caption -->
-              <div class="text-center">
-                <h3 class="text-2xl font-serif text-[#001744] tracking-wide group-hover:text-[#cc0c2f] transition-colors">
+              <div class="text-left md:text-center space-y-0.5">
+                <div class="md:hidden text-[10px] font-mono text-neutral-500">02</div>
+                <h3 class="text-[19px] sm:text-xl md:text-2xl font-serif text-[#001744] leading-snug tracking-wide group-hover:text-[#cc0c2f] transition-colors">
                   Architecture &amp; Facades
                 </h3>
               </div>
             </div>
 
-            <!-- Item 3: Atmosphere & Spaces -->
-            <div class="space-y-3 sm:space-y-4 w-full max-w-[390px] md:max-w-none mx-auto group cursor-pointer reveal-on-scroll reveal-delay-2" onclick="openLightbox('turners-seating')">
-              <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-sm border border-neutral-300 relative">
+            <!-- Item 3: Wider Right-Bleed Offset Column of Staggered Diptych on Mobile -->
+            <div class="col-span-7 md:col-span-1 mt-12 md:mt-0 -mr-5 md:mr-0 space-y-2.5 sm:space-y-4 group cursor-pointer reveal-on-scroll reveal-delay-2" onclick="openLightbox('turners-seating')">
+              <div class="photo-frame aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden shadow-none md:shadow-sm border-0 md:border md:border-neutral-300 relative">
                 
                 <!-- Primary Image Asset requested by user -->
                 <img
@@ -736,8 +745,9 @@
               </div>
 
               <!-- Caption -->
-              <div class="text-center">
-                <h3 class="text-2xl font-serif text-[#001744] tracking-wide group-hover:text-[#cc0c2f] transition-colors">
+              <div class="pr-5 md:pr-0 text-left md:text-center space-y-0.5">
+                <div class="md:hidden text-[10px] font-mono text-neutral-500">03</div>
+                <h3 class="text-[19px] sm:text-xl md:text-2xl font-serif text-[#001744] leading-snug tracking-wide group-hover:text-[#cc0c2f] transition-colors">
                   Atmosphere &amp; Spaces
                 </h3>
               </div>
@@ -745,18 +755,18 @@
 
           </div>
 
-          <!-- Section Sub-action (Tommy Clean Underline Links) -->
-          <div class="pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-center">
+          <!-- Section Sub-action (Left-aligned editorial links on mobile · Centered on md+) -->
+          <div class="pt-4 sm:pt-6 border-t border-neutral-200/80 md:border-0 flex flex-col sm:flex-row items-start md:items-center md:justify-center gap-3 sm:gap-10 text-left md:text-center">
             <a
               href="#portfolio"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-[#001744] hover:text-[#cc0c2f] border-b-2 border-[#001744] pb-1 hover:border-[#cc0c2f] transition-all leading-snug"
+              class="inline-flex items-center justify-start md:justify-center gap-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-[#001744] hover:text-[#cc0c2f] border-b-2 border-[#001744] pb-1 hover:border-[#cc0c2f] transition-all leading-snug"
             >
               <span>Explore Boutique Hotel &amp; Hospitality Series (Ghent, Belgium)</span>
               <span class="shrink-0">→</span>
             </a>
             <a
               href="/projects/turners-cafe/"
-              class="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0 px-2 sm:px-0 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-neutral-700 hover:text-[#cc0c2f] border-b border-neutral-400 pb-1 hover:border-[#cc0c2f] transition-all"
+              class="inline-flex items-center justify-start md:justify-center gap-2 min-h-[44px] sm:min-h-0 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] font-bold text-neutral-700 hover:text-[#cc0c2f] border-b border-neutral-400 pb-1 hover:border-[#cc0c2f] transition-all"
             >
               <span>View Turner's Cafe Project</span>
               <span class="shrink-0">→</span>
@@ -766,14 +776,14 @@
         </div>
       </section>
 
-      <!-- ABOUT ME SECTION (Levente Sinka - Hospitality Visual Production) -->
-      <section id="about" class="py-14 sm:py-28 bg-white border-b border-neutral-200 relative overflow-hidden fade-in-section">
+      <!-- ABOUT ME SECTION (Mobile: Asymmetric Left-Bleed Portrait + Overlapping Editorial Headline + Hairline Approach Rows · Desktop: Classic Split) -->
+      <section id="about" class="py-16 sm:py-28 bg-white border-b border-neutral-200 relative overflow-hidden fade-in-section">
         <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-16 items-center">
             
-            <!-- Left Column: Editorial Portrait in Tommy Architectural Frame -->
-            <div class="lg:col-span-5 flex justify-center reveal-on-scroll">
-              <div class="relative w-full max-w-[300px] sm:max-w-md p-2.5 sm:p-4 bg-white shadow-xl rounded-none border border-neutral-300 photo-frame group cursor-pointer" onclick="openLightbox('about-portrait')">
+            <!-- Left Column: Offset Left-Bleed Portrait on Mobile · Architectural Frame on Desktop -->
+            <div class="lg:col-span-5 flex items-end lg:items-center justify-start lg:justify-center gap-4 reveal-on-scroll">
+              <div class="relative w-[76%] -ml-5 sm:ml-0 sm:w-[56%] lg:w-full lg:max-w-md p-0 lg:p-4 bg-transparent lg:bg-white shadow-none lg:shadow-xl rounded-none border-0 lg:border lg:border-neutral-300 photo-frame group cursor-pointer shrink-0" onclick="openLightbox('about-portrait')">
                 <div class="aspect-[4/5] w-full rounded-none overflow-hidden relative bg-[#000c24]">
                   
                   <!-- Primary Photographer Portrait Image (photo_of_myself.jpg) -->
@@ -815,65 +825,86 @@
 
                 </div>
               </div>
+
+              <!-- Subtle Mobile Editorial Marginalia beside the offset portrait -->
+              <div class="lg:hidden pb-2 text-left space-y-1.5 min-w-0">
+                <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#cc0c2f] font-semibold">Portrait</div>
+                <div class="text-[11px] font-serif italic text-[#001744] leading-snug">Ghent,<br />Belgium</div>
+              </div>
             </div>
 
-            <!-- Right Column: Editorial Bio & Credentials -->
-            <div class="lg:col-span-7 space-y-5 sm:space-y-6 reveal-on-scroll reveal-delay-1">
-              <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
-                <span class="w-2 h-2 bg-[#cc0c2f] shrink-0"></span>
-                <span>Photographer &amp; Videographer</span>
-                <span aria-hidden="true" class="text-neutral-400">·</span>
-                <span>Ghent, Belgium</span>
+            <!-- Right Column: Editorial Bio & Credentials (Overlapping Opening on Mobile) -->
+            <div class="lg:col-span-7 space-y-6 lg:space-y-6 reveal-on-scroll reveal-delay-1 text-left">
+              <!-- Editorial Title Block gently stepping over the portrait's lower-right space on mobile -->
+              <div class="relative z-10 -mt-9 ml-[10%] sm:ml-[14%] lg:mt-0 lg:ml-0 bg-white pt-5 pl-5 sm:pt-6 sm:pl-6 lg:bg-transparent lg:p-0 space-y-3 sm:space-y-4">
+                <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.25em] uppercase text-[#001744] font-bold">
+                  <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-[#cc0c2f] shrink-0"></span>
+                  <span>Photographer &amp; Videographer</span>
+                  <span aria-hidden="true" class="text-neutral-400">·</span>
+                  <span>Ghent, Belgium</span>
+                </div>
+
+                <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-[#001744] font-normal leading-[1.12] sm:leading-[1.18] [text-wrap:balance]">
+                  Every place has a <span class="italic text-[#cc0c2f]">character</span>. I help bring it to life.
+                </h2>
               </div>
 
-              <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-[#001744] font-normal leading-[1.18] [text-wrap:balance]">
-                Every place has a <span class="italic text-[#cc0c2f]">character</span>. I help bring it to life.
-              </h2>
-
+              <!-- Rhythmic Editorial Prose (Lead statement full-left, body indented slightly on mobile) -->
               <div class="space-y-4 text-[15px] sm:text-base text-neutral-700 font-normal leading-[1.7] sm:leading-relaxed">
-                <p>
+                <p class="text-[16.5px] sm:text-lg lg:text-base text-[#001744] lg:text-neutral-700 leading-[1.6] lg:leading-relaxed max-w-[34ch] lg:max-w-none">
                   I'm Levente, a photographer and videographer based in Ghent, Belgium. I work with restaurants, cafés, bars, boutique hotels and other hospitality businesses to create photography and video that bring their spaces, food and atmosphere to life.
                 </p>
-                <p>
-                  I'm drawn to the details that make a place memorable, the light in a room, the craft behind a dish, the atmosphere of a busy bar and the small moments that give a venue its character.
-                </p>
-                <p>
-                  My approach goes beyond simply making things look good. I take the time to understand each business, its identity and what its content needs to achieve. From the initial planning to the final delivery, I work directly with you to create visuals that feel authentic and serve a clear purpose across your website and social media.
-                </p>
+                <div class="pl-6 sm:pl-10 lg:pl-0 space-y-4 max-w-[36ch] sm:max-w-[54ch] lg:max-w-none">
+                  <p>
+                    I'm drawn to the details that make a place memorable, the light in a room, the craft behind a dish, the atmosphere of a busy bar and the small moments that give a venue its character.
+                  </p>
+                  <p>
+                    My approach goes beyond simply making things look good. I take the time to understand each business, its identity and what its content needs to achieve. From the initial planning to the final delivery, I work directly with you to create visuals that feel authentic and serve a clear purpose across your website and social media.
+                  </p>
+                </div>
               </div>
 
-              <!-- Key Credentials & Principles (Clean Tommy Retail Card Framing) -->
-              <div class="pt-6 sm:pt-5 border-t border-neutral-300 space-y-4 sm:space-y-3.5">
-                <div class="text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] font-bold text-[#cc0c2f]">
+              <!-- Key Credentials & Principles (Mobile/Tablet: Unboxed Editorial Hairline Rows · Desktop: 3-Column Framing) -->
+              <div class="pt-6 sm:pt-5 border-t border-neutral-300 space-y-2 lg:space-y-3.5">
+                <div class="text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] font-bold text-[#cc0c2f] pb-1 lg:pb-0">
                   How I Approach Every Project
                 </div>
-                <div class="flex flex-col sm:grid sm:grid-cols-3 gap-3.5 sm:gap-4 text-xs">
-                  <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                    <h3 class="font-serif text-xl sm:text-lg font-bold text-[#001744]">Atmosphere first</h3>
-                    <p class="text-[13.5px] sm:text-[12px] text-neutral-600 leading-relaxed sm:leading-normal">Capturing the details, lighting and atmosphere that make your venue unique.</p>
+                <div class="flex flex-col divide-y divide-neutral-200 lg:divide-y-0 lg:grid lg:grid-cols-3 lg:gap-4 text-xs">
+                  <div class="py-4 lg:p-5 bg-transparent lg:bg-[#f8f9fa] border-0 lg:border lg:border-neutral-200 rounded-none grid grid-cols-12 lg:block gap-x-3 items-baseline lg:space-y-1.5">
+                    <span class="lg:hidden col-span-2 text-[11px] font-mono text-[#cc0c2f] font-semibold">01</span>
+                    <div class="col-span-10 space-y-1 lg:space-y-1.5">
+                      <h3 class="font-serif text-[22px] lg:text-lg font-normal lg:font-bold text-[#001744] leading-snug">Atmosphere first</h3>
+                      <p class="text-[13.5px] lg:text-[12px] text-neutral-600 leading-relaxed lg:leading-normal">Capturing the details, lighting and atmosphere that make your venue unique.</p>
+                    </div>
                   </div>
-                  <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                    <h3 class="font-serif text-xl sm:text-lg font-bold text-[#001744]">Created with purpose</h3>
-                    <p class="text-[13.5px] sm:text-[12px] text-neutral-600 leading-relaxed sm:leading-normal">Visual content tailored to your brand, audience and marketing goals.</p>
+                  <div class="py-4 lg:p-5 bg-transparent lg:bg-[#f8f9fa] border-0 lg:border lg:border-neutral-200 rounded-none grid grid-cols-12 lg:block gap-x-3 items-baseline lg:space-y-1.5">
+                    <span class="lg:hidden col-span-2 text-[11px] font-mono text-[#cc0c2f] font-semibold">02</span>
+                    <div class="col-span-10 space-y-1 lg:space-y-1.5">
+                      <h3 class="font-serif text-[22px] lg:text-lg font-normal lg:font-bold text-[#001744] leading-snug">Created with purpose</h3>
+                      <p class="text-[13.5px] lg:text-[12px] text-neutral-600 leading-relaxed lg:leading-normal">Visual content tailored to your brand, audience and marketing goals.</p>
+                    </div>
                   </div>
-                  <div class="p-4 sm:p-5 bg-[#f8f9fa] border border-neutral-200 rounded-none space-y-1.5">
-                    <h3 class="font-serif text-xl sm:text-lg font-bold text-[#001744]">Personal collaboration</h3>
-                    <p class="text-[13.5px] sm:text-[12px] text-neutral-600 leading-relaxed sm:leading-normal">Direct communication and a considered approach from planning to delivery.</p>
+                  <div class="py-4 lg:p-5 bg-transparent lg:bg-[#f8f9fa] border-0 lg:border lg:border-neutral-200 rounded-none grid grid-cols-12 lg:block gap-x-3 items-baseline lg:space-y-1.5">
+                    <span class="lg:hidden col-span-2 text-[11px] font-mono text-[#cc0c2f] font-semibold">03</span>
+                    <div class="col-span-10 space-y-1 lg:space-y-1.5">
+                      <h3 class="font-serif text-[22px] lg:text-lg font-normal lg:font-bold text-[#001744] leading-snug">Personal collaboration</h3>
+                      <p class="text-[13.5px] lg:text-[12px] text-neutral-600 leading-relaxed lg:leading-normal">Direct communication and a considered approach from planning to delivery.</p>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Signature & Direct CTA -->
-              <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 sm:gap-6">
+              <!-- Signature & Direct CTA (Left-aligned asymmetric editorial CTA on mobile · Desktop untouched) -->
+              <div class="pt-3 lg:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
                 <div>
                   <div class="font-serif italic text-2xl text-[#001744]">Levente Sinka</div>
                   <div class="text-[11px] font-mono tracking-wider uppercase text-[#cc0c2f] font-semibold">Founder &amp; Visual Director, SL Photography</div>
                 </div>
 
-                <div class="flex flex-col min-[400px]:flex-row sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-3 w-auto">
                   <a
                     href="#contact"
-                    class="editorial-btn min-h-[48px] sm:min-h-0 flex-1 sm:flex-none inline-flex items-center justify-center px-6 sm:px-7 py-3.5 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center whitespace-nowrap"
+                    class="editorial-btn min-h-[48px] lg:min-h-0 inline-flex items-center justify-center px-7 py-3.5 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-sm text-center whitespace-nowrap"
                   >
                     Discuss a Project
                   </a>
@@ -881,9 +912,10 @@
                     href="https://wa.me/36202689010?text=Hello%20Levente,%20I'd%20like%20to%20discuss%20a%20shoot%20for%20my%20property."
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="editorial-btn min-h-[48px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#001744] border-2 border-[#001744] hover:bg-[#001744] hover:text-white transition-colors rounded-none text-center whitespace-nowrap"
+                    class="editorial-btn min-h-[44px] lg:min-h-0 inline-flex items-center justify-start lg:justify-center gap-2 px-0 lg:px-5 py-2 lg:py-3.5 text-xs font-bold uppercase tracking-wider text-[#001744] border-0 border-b border-[#001744] lg:border-2 lg:border-[#001744] hover:text-[#cc0c2f] hover:border-[#cc0c2f] lg:hover:bg-[#001744] lg:hover:text-white transition-colors rounded-none text-left lg:text-center whitespace-nowrap"
                   >
                     <span>WhatsApp</span>
+                    <span class="lg:hidden" aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
@@ -894,51 +926,52 @@
         </div>
       </section>
 
-      <!-- EXCLUSIVE 9:16 VERTICAL REELS & SHORT-FORM VIDEO (Dedicated Independent Section) -->
-      <section id="reels" class="py-14 sm:py-28 bg-[#000c24] text-white border-b border-[#001744] fade-in-section relative overflow-hidden">
-        <!-- Subtle Atmospheric Ambient Glow -->
-        <div class="absolute -top-32 -right-32 w-96 h-96 bg-[#001744] rounded-full blur-3xl opacity-60 pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-[#cc0c2f] rounded-full blur-3xl opacity-15 pointer-events-none"></div>
+      <!-- EXCLUSIVE 9:16 VERTICAL REELS & SHORT-FORM VIDEO (Mobile: Full-Bleed & Right-Offset Cinematic Showcases · Desktop: Dual Smartphone Frames) -->
+      <section id="reels" class="py-16 sm:py-28 bg-[#000c24] text-white border-b border-[#001744] fade-in-section relative overflow-hidden">
+        <!-- Subtle Atmospheric Ambient Glow (Desktop Only for clean mobile contrast) -->
+        <div class="hidden md:block absolute -top-32 -right-32 w-96 h-96 bg-[#001744] rounded-full blur-3xl opacity-60 pointer-events-none"></div>
+        <div class="hidden md:block absolute -bottom-32 -left-32 w-96 h-96 bg-[#cc0c2f] rounded-full blur-3xl opacity-15 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 relative z-10 space-y-10 sm:space-y-16">
           
           <!-- Section Heading -->
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-neutral-800 pb-6 sm:pb-8 reveal-on-scroll">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-white/15 md:border-neutral-800 pb-6 sm:pb-8 reveal-on-scroll text-left">
             <div class="space-y-2.5 sm:space-y-3">
-              <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">
-                <span class="w-2 h-2 bg-[#cc0c2f] rounded-full animate-ping"></span>
+              <div class="inline-flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">
+                <span class="md:hidden w-1.5 h-1.5 bg-[#cc0c2f] shrink-0"></span>
+                <span class="hidden md:inline-block w-2 h-2 bg-[#cc0c2f] rounded-full animate-ping"></span>
                 <span>Short-Form Video Production</span>
               </div>
-              <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-white font-normal [text-wrap:balance]">
+              <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-white font-normal [text-wrap:balance] max-w-[16ch] md:max-w-none">
                 Vertical Reels &amp; Spatial Motion
               </h2>
             </div>
-            <p class="text-[13px] sm:text-sm font-mono text-neutral-300 sm:text-neutral-400 max-w-md leading-relaxed">
+            <p class="text-[13px] sm:text-sm font-mono text-neutral-300 sm:text-neutral-400 max-w-[34ch] md:max-w-md leading-relaxed">
               Dynamic 9:16 vertical video mastered for Instagram Reels, TikTok, and direct mobile bookings. High-retention cinematic rhythm.
             </p>
           </div>
 
-          <!-- Two 9:16 Video Smartphone Frames Side-by-Side -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 max-w-3xl mx-auto py-1 sm:py-2">
+          <!-- Asymmetric Cinematic Video Composition on Mobile · Two Smartphone Frames Side-by-Side on md+ -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-10 lg:gap-16 max-w-3xl mx-auto py-1 sm:py-2">
             
-            <!-- Video 1: video-002.mov in Sleek Smartphone Frame -->
-            <div class="flex flex-col items-center space-y-4 sm:space-y-5 reveal-on-scroll">
+            <!-- Video 1: Full-Bleed Cinematic Hero Reel on Mobile · Smartphone Frame on md+ -->
+            <div class="flex flex-col items-stretch md:items-center space-y-4 sm:space-y-5 reveal-on-scroll">
               <div 
-                class="relative w-full max-w-[252px] min-[375px]:max-w-[270px] sm:max-w-[290px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#1c2738] via-[#000c24] to-[#001744] rounded-[40px] sm:rounded-[44px] border-2 border-neutral-600/70 shadow-2xl shadow-black/80 ring-1 ring-white/10 group cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[#cc0c2f]/25"
+                class="relative w-[calc(100%+2.5rem)] -mx-5 sm:mx-0 sm:w-full md:max-w-[290px] p-0 md:p-3.5 bg-transparent md:bg-gradient-to-b md:from-[#1c2738] md:via-[#000c24] md:to-[#001744] rounded-none md:rounded-[44px] border-0 md:border-2 md:border-neutral-600/70 shadow-none md:shadow-2xl md:shadow-black/80 md:ring-1 md:ring-white/10 group cursor-pointer transition-all duration-500 md:hover:scale-[1.02] md:hover:shadow-[#cc0c2f]/25"
                 onclick="openLightbox('video-002')"
                 role="button"
                 tabindex="0"
                 aria-label="Play Summer Terrace Campaign reel fullscreen"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('video-002');}"
               >
-                <!-- Phone Top Speaker Pill / Island -->
-                <div class="absolute top-3.5 sm:top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 flex items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
+                <!-- Phone Top Speaker Pill / Island (Desktop Only) -->
+                <div class="hidden md:flex absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
                   <span class="w-2 h-2 rounded-full bg-neutral-900 border border-neutral-700"></span>
                   <span class="w-1.5 h-1.5 rounded-full bg-[#cc0c2f]/70"></span>
                 </div>
 
-                <!-- 9:16 Screen Viewport -->
-                <div class="aspect-[9/16] w-full rounded-[30px] sm:rounded-[32px] overflow-hidden relative bg-black">
+                <!-- Cinematic 4:5 Full-Bleed Screen on Mobile · 9:16 on md+ -->
+                <div class="aspect-[4/5] md:aspect-[9/16] w-full rounded-none md:rounded-[32px] overflow-hidden relative bg-black">
                   <video
                     src="./portfolio/public/video-002.mov"
                     poster="./portfolio/public/interior-photo-002.jpg"
@@ -968,10 +1001,10 @@
                     <span class="text-[11px] text-neutral-400 font-sans mt-1">Summer Terrace Campaign</span>
                   </div>
 
-                  <!-- Mobile-only subtle fullscreen affordance -->
-                  <div class="md:hidden absolute bottom-6 right-3 z-20 pointer-events-none flex items-center gap-1 px-2.5 py-1 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.14em] font-semibold border border-white/20">
-                    <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    <span>Fullscreen</span>
+                  <!-- Mobile-only minimalist corner cue -->
+                  <div class="md:hidden absolute bottom-3 left-5 z-20 pointer-events-none flex items-center gap-2 px-3 py-1.5 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.16em] font-semibold">
+                    <svg class="w-2.5 h-2.5 fill-current text-[#cc0c2f]" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Play Reel</span>
                   </div>
 
                   <!-- Hover Play Overlay (Desktop) -->
@@ -982,39 +1015,42 @@
                     </span>
                   </div>
 
-                  <!-- Bottom Home Indicator -->
-                  <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/50 rounded-full z-20 pointer-events-none"></div>
+                  <!-- Bottom Home Indicator (Desktop Only) -->
+                  <div class="hidden md:block absolute bottom-2.5 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/50 rounded-full z-20 pointer-events-none"></div>
                 </div>
               </div>
 
-              <!-- Video Details -->
-              <div class="text-center space-y-1 max-w-[280px]">
-                <h3 class="text-xl sm:text-lg font-serif text-white font-semibold">Summer Terrace Campaign</h3>
-                <div class="text-xs font-mono text-[#cc0c2f] font-semibold">Social Media Reel</div>
-                <p class="text-[13px] sm:text-[12px] text-neutral-300 font-sans leading-relaxed">
+              <!-- Video Details (Left-aligned film credit on mobile · Centered on md+) -->
+              <div class="text-left md:text-center space-y-1.5 md:space-y-1 max-w-[34ch] md:max-w-[280px]">
+                <div class="flex items-baseline justify-between md:block gap-4">
+                  <h3 class="text-2xl md:text-lg font-serif text-white font-normal md:font-semibold">Summer Terrace Campaign</h3>
+                  <span class="md:hidden text-[11px] font-mono text-neutral-400 shrink-0">01</span>
+                </div>
+                <div class="text-[11px] md:text-xs font-mono uppercase tracking-[0.14em] md:normal-case md:tracking-normal text-[#cc0c2f] font-semibold">Social Media Reel</div>
+                <p class="text-[14px] md:text-[12px] text-neutral-300 font-sans leading-relaxed">
                   Showcasing the venue vibe and driving seasonal cocktail sales.
                 </p>
               </div>
             </div>
 
-            <!-- Video 2: video-003.mov in Sleek Smartphone Frame -->
-            <div class="flex flex-col items-center space-y-4 sm:space-y-5 reveal-on-scroll reveal-delay-1">
+            <!-- Video 2: Right-Anchored Tall 9:16 Cinema Frame on Mobile · Smartphone Frame on md+ -->
+            <div class="flex flex-col items-end md:items-center space-y-4 sm:space-y-5 reveal-on-scroll reveal-delay-1">
               <div 
-                class="relative w-full max-w-[252px] min-[375px]:max-w-[270px] sm:max-w-[290px] p-2.5 sm:p-3.5 bg-gradient-to-b from-[#1c2738] via-[#000c24] to-[#001744] rounded-[40px] sm:rounded-[44px] border-2 border-neutral-600/70 shadow-2xl shadow-black/80 ring-1 ring-white/10 group cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[#cc0c2f]/25"
+                class="relative w-[84%] -mr-5 sm:mr-0 sm:w-[74%] md:w-full md:max-w-[290px] p-0 md:p-3.5 bg-transparent md:bg-gradient-to-b md:from-[#1c2738] md:via-[#000c24] md:to-[#001744] rounded-none md:rounded-[44px] border-0 md:border-2 md:border-neutral-600/70 shadow-none md:shadow-2xl md:shadow-black/80 md:ring-1 md:ring-white/10 group cursor-pointer transition-all duration-500 md:hover:scale-[1.02] md:hover:shadow-[#cc0c2f]/25"
                 onclick="openLightbox('video-003')"
                 role="button"
                 tabindex="0"
                 aria-label="Play Seasonal Menu Launch reel fullscreen"
                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('video-003');}"
               >
-                <!-- Phone Top Speaker Pill / Island -->
-                <div class="absolute top-3.5 sm:top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 flex items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
+                <!-- Phone Top Speaker Pill / Island (Desktop Only) -->
+                <div class="hidden md:flex absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black/90 rounded-full z-20 items-center justify-center gap-1.5 pointer-events-none border border-neutral-800">
                   <span class="w-2 h-2 rounded-full bg-neutral-900 border border-neutral-700"></span>
                   <span class="w-1.5 h-1.5 rounded-full bg-[#cc0c2f]/70"></span>
                 </div>
 
                 <!-- 9:16 Screen Viewport -->
-                <div class="aspect-[9/16] w-full rounded-[30px] sm:rounded-[32px] overflow-hidden relative bg-black">
+                <div class="aspect-[9/16] w-full rounded-none md:rounded-[32px] overflow-hidden relative bg-black">
                   <video
                     src="./portfolio/public/video-003.mov"
                     poster="./portfolio/public/food-photo-001.jpg"
@@ -1044,10 +1080,10 @@
                     <span class="text-[11px] text-neutral-400 font-sans mt-1">Seasonal Menu Launch</span>
                   </div>
 
-                  <!-- Mobile-only subtle fullscreen affordance -->
-                  <div class="md:hidden absolute bottom-6 right-3 z-20 pointer-events-none flex items-center gap-1 px-2.5 py-1 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.14em] font-semibold border border-white/20">
-                    <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    <span>Fullscreen</span>
+                  <!-- Mobile-only minimalist corner cue -->
+                  <div class="md:hidden absolute bottom-3 left-3 z-20 pointer-events-none flex items-center gap-2 px-3 py-1.5 bg-[#000c24]/75 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.16em] font-semibold">
+                    <svg class="w-2.5 h-2.5 fill-current text-[#cc0c2f]" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Play Reel</span>
                   </div>
 
                   <!-- Hover Play Overlay (Desktop) -->
@@ -1058,16 +1094,19 @@
                     </span>
                   </div>
 
-                  <!-- Bottom Home Indicator -->
-                  <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/50 rounded-full z-20 pointer-events-none"></div>
+                  <!-- Bottom Home Indicator (Desktop Only) -->
+                  <div class="hidden md:block absolute bottom-2.5 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/50 rounded-full z-20 pointer-events-none"></div>
                 </div>
               </div>
 
-              <!-- Video Details -->
-              <div class="text-center space-y-1 max-w-[280px]">
-                <h3 class="text-xl sm:text-lg font-serif text-white font-semibold">Seasonal Menu Launch</h3>
-                <div class="text-xs font-mono text-[#cc0c2f] font-semibold">Vertical Video Campaign</div>
-                <p class="text-[13px] sm:text-[12px] text-neutral-300 font-sans leading-relaxed">
+              <!-- Video Details (Aligned with right-offset frame on mobile · Centered on md+) -->
+              <div class="w-[84%] -mr-5 pr-5 sm:mr-0 sm:pr-0 sm:w-[74%] md:w-auto text-left md:text-center space-y-1.5 md:space-y-1 md:max-w-[280px]">
+                <div class="flex items-baseline justify-between md:block gap-4">
+                  <h3 class="text-2xl md:text-lg font-serif text-white font-normal md:font-semibold">Seasonal Menu Launch</h3>
+                  <span class="md:hidden text-[11px] font-mono text-neutral-400 shrink-0">02</span>
+                </div>
+                <div class="text-[11px] md:text-xs font-mono uppercase tracking-[0.14em] md:normal-case md:tracking-normal text-[#cc0c2f] font-semibold">Vertical Video Campaign</div>
+                <p class="text-[14px] md:text-[12px] text-neutral-300 font-sans leading-relaxed">
                   Highlighting culinary craftsmanship to attract premium bookings.
                 </p>
               </div>
@@ -1078,14 +1117,14 @@
         </div>
       </section>
 
-      <!-- HOSPITALITY ARCHIVE (Mobile Editorial Grid · Desktop Compact Filmstrip — Strictly Separated Landscape 3:2 & Portrait 4:5) -->
-      <section id="portfolio" class="py-12 sm:py-16 border-b border-neutral-200 bg-[#f8f9fa] fade-in-section">
-        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-7">
+      <!-- HOSPITALITY ARCHIVE (Mobile: Horizontal Varied Filmstrip + Asymmetric Editorial Collage · Desktop: Compact Dual Filmstrips) -->
+      <section id="portfolio" class="py-14 sm:py-16 border-b border-neutral-200 bg-[#f8f9fa] fade-in-section">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-7">
           
-          <!-- Compact Header & Unified Category + Format Filter Toolbar -->
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-200 pb-5 reveal-on-scroll">
+          <!-- Compact Header & Format Filter Toolbar -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-neutral-200 pb-5 reveal-on-scroll text-left">
             <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#cc0c2f] font-bold">
+              <div class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#cc0c2f] font-bold">
                 <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
                 <span>Photography Archive</span>
               </div>
@@ -1094,8 +1133,8 @@
               </h2>
             </div>
 
-            <!-- Dual Filter Controls: Collection Switcher & Category Filter -->
-            <div class="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-start sm:items-center gap-2.5 min-w-0 max-w-full">
+            <!-- Collection Format Filter Controls -->
+            <div class="flex items-start sm:items-center min-w-0 max-w-full">
               
               <!-- Collection Format Tabs -->
               <div class="overflow-x-auto hide-scrollbar whitespace-nowrap max-w-full">
@@ -1112,45 +1151,28 @@
                 </div>
               </div>
 
-              <!-- Category Filter Tabs -->
-              <div class="overflow-x-auto hide-scrollbar whitespace-nowrap max-w-full">
-                <div class="inline-flex items-center gap-1 p-1 bg-white border border-neutral-300 rounded-none text-[11px]">
-                  <button type="button" onclick="filterGallery('all')" data-cat="all" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none">
-                    All
-                  </button>
-                  <button type="button" onclick="filterGallery('hotels')" data-cat="hotels" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
-                    Boutique Hotels
-                  </button>
-                  <button type="button" onclick="filterGallery('gastronomy')" data-cat="gastronomy" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
-                    Gastronomy
-                  </button>
-                  <button type="button" onclick="filterGallery('bars')" data-cat="bars" class="cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none">
-                    Bars &amp; Lounges
-                  </button>
-                </div>
-              </div>
-
             </div>
           </div>
 
-          <!-- STRIP 1: WEBSITE & BRAND IMAGERY (Single-Column Full-Width Editorial Stack on Mobile · Filmstrip on sm+) -->
-          <div id="archiveLandscapeBlock" class="space-y-3 sm:space-y-2.5 reveal-on-scroll">
-            <div id="archiveLandscapeHeader" class="flex items-center justify-between">
+          <!-- STRIP 1: WEBSITE & BRAND IMAGERY (Mobile: Edge-to-Edge Horizontal Varied-Scale Gallery · Desktop: Compact Filmstrip) -->
+          <div id="archiveLandscapeBlock" class="space-y-3.5 sm:space-y-2.5 reveal-on-scroll">
+            <div id="archiveLandscapeHeader" class="flex items-center justify-between gap-4">
               <h3 class="text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#001744] font-bold flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-[#001744]"></span>
                 <span>Website &amp; Brand Imagery</span>
               </h3>
-              <div class="hidden sm:flex items-center gap-1.5">
+              <span class="md:hidden text-[10px] font-mono uppercase tracking-[0.16em] text-neutral-500">Swipe →</span>
+              <div class="hidden md:flex items-center gap-1.5">
                 <button type="button" onclick="scrollArchiveRow('archiveLandscapeRow', -300)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll landscape series left">‹</button>
                 <button type="button" onclick="scrollArchiveRow('archiveLandscapeRow', 300)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll landscape series right">›</button>
               </div>
             </div>
 
-            <div id="archiveLandscapeRow" class="grid grid-cols-1 gap-4 sm:flex sm:gap-3.5 sm:overflow-x-auto sm:snap-x sm:snap-mandatory hide-scrollbar pb-1 scroll-smooth">
+            <div id="archiveLandscapeRow" class="flex items-start gap-3.5 -mx-5 px-5 md:mx-0 md:px-0 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2 md:pb-1 scroll-smooth">
               
-              <!-- L1: interior-photo-003 (3:2) -->
-              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('grand-suite-interior')">
-                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- L1: interior-photo-003 (3:2 · Dominant Lead Frame on Mobile) -->
+              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item shrink-0 w-[84vw] sm:w-[58vw] md:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('grand-suite-interior')">
+                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-003.jpg"
                     alt="Luxury Boutique Residence"
@@ -1163,9 +1185,9 @@
                 </div>
               </div>
 
-              <!-- L2: interior-photo-005 (3:2) -->
-              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('boutique-suite')">
-                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- L2: interior-photo-005 (3:2 · Slightly Compact Offset Frame on Mobile) -->
+              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item shrink-0 w-[72vw] sm:w-[48vw] md:w-[275px] mt-5 md:mt-0 snap-start group cursor-pointer" onclick="openLightbox('boutique-suite')">
+                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-005.jpg"
                     alt="Heritage Suite Architecture"
@@ -1178,9 +1200,9 @@
                 </div>
               </div>
 
-              <!-- L3: interior-photo-002 (3:2) -->
-              <div data-gallery-cat="bars" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('penthouse-terrace')">
-                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- L3: interior-photo-002 (3:2 · Wide Editorial Frame) -->
+              <div data-gallery-cat="bars" data-orient-type="landscape" class="gallery-item shrink-0 w-[84vw] sm:w-[58vw] md:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('penthouse-terrace')">
+                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-002.jpg"
                     alt="Rooftop Cocktail Lounge"
@@ -1193,9 +1215,9 @@
                 </div>
               </div>
 
-              <!-- L4: architecture-photo-003 (3:2) -->
-              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('heritage-facade-003')">
-                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- L4: architecture-photo-003 (3:2 · Offset Frame) -->
+              <div data-gallery-cat="hotels" data-orient-type="landscape" class="gallery-item shrink-0 w-[72vw] sm:w-[48vw] md:w-[275px] mt-4 md:mt-0 snap-start group cursor-pointer" onclick="openLightbox('heritage-facade-003')">
+                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/architecture-photo-003.jpg"
                     alt="Classical Heritage Facade"
@@ -1208,9 +1230,9 @@
                 </div>
               </div>
 
-              <!-- L5: food-photo-003 (3:2) -->
-              <div data-gallery-cat="gastronomy" data-orient-type="landscape" class="gallery-item w-full sm:shrink-0 sm:w-[275px] sm:snap-start group cursor-pointer" onclick="openLightbox('bistro-table-003')">
-                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- L5: food-photo-003 (3:2 · Closing Wide Frame) -->
+              <div data-gallery-cat="gastronomy" data-orient-type="landscape" class="gallery-item shrink-0 w-[82vw] sm:w-[56vw] md:w-[275px] snap-start group cursor-pointer" onclick="openLightbox('bistro-table-003')">
+                <div class="aspect-[3/2] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="/food-photo-003.jpg"
                     alt="Signature Bistro Table"
@@ -1226,24 +1248,24 @@
             </div>
           </div>
 
-          <!-- STRIP 2: SOCIAL MEDIA & CAMPAIGN ASSETS (2-Column Editorial Grid on Mobile · Filmstrip on sm+) -->
-          <div id="archivePortraitBlock" class="space-y-3 sm:space-y-2.5 reveal-on-scroll reveal-delay-1">
+          <!-- STRIP 2: SOCIAL MEDIA & CAMPAIGN ASSETS (Mobile: Asymmetric Interlocking Magazine Spread · Desktop: Compact Filmstrip) -->
+          <div id="archivePortraitBlock" class="space-y-4 sm:space-y-2.5 pt-2 md:pt-0 reveal-on-scroll reveal-delay-1">
             <div id="archivePortraitHeader" class="flex items-center justify-between">
               <h3 class="text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#001744] font-bold flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-[#cc0c2f]"></span>
                 <span>Social Media &amp; Campaign Assets</span>
               </h3>
-              <div class="hidden sm:flex items-center gap-1.5">
+              <div class="hidden md:flex items-center gap-1.5">
                 <button type="button" onclick="scrollArchiveRow('archivePortraitRow', -240)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll portrait series left">‹</button>
                 <button type="button" onclick="scrollArchiveRow('archivePortraitRow', 240)" class="w-7 h-7 flex items-center justify-center bg-white border border-neutral-300 text-[#001744] hover:bg-[#001744] hover:text-white transition-colors text-xs" aria-label="Scroll portrait series right">›</button>
               </div>
             </div>
 
-            <div id="archivePortraitRow" class="grid grid-cols-2 gap-3 sm:flex sm:gap-3.5 sm:overflow-x-auto sm:snap-x sm:snap-mandatory hide-scrollbar pb-1 scroll-smooth">
+            <div id="archivePortraitRow" class="grid grid-cols-12 gap-x-3 gap-y-5 items-start md:flex md:gap-3.5 md:overflow-x-auto md:snap-x md:snap-mandatory hide-scrollbar pb-1 scroll-smooth">
               
-              <!-- P1: interior-photo-004 (4:5) -->
-              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('grand-salon-004')">
-                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- P1: interior-photo-004 (Dominant Left-Bleed Feature on Mobile) -->
+              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item col-span-9 -ml-5 sm:ml-0 sm:col-span-7 md:shrink-0 md:w-[195px] md:snap-start group cursor-pointer" onclick="openLightbox('grand-salon-004')">
+                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-004.jpg"
                     alt="Stately Heritage Residence"
@@ -1256,9 +1278,9 @@
                 </div>
               </div>
 
-              <!-- P2: food-photo-001 (4:5) -->
-              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('artisan-table-setting')">
-                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- P2: food-photo-001 (Compact Left Plate in Asymmetric Pair) -->
+              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item col-span-5 md:shrink-0 md:w-[195px] md:snap-start group cursor-pointer" onclick="openLightbox('artisan-table-setting')">
+                <div class="aspect-[3/4] md:aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/food-photo-001.jpg"
                     alt="Signature Gastronomy Staging"
@@ -1271,9 +1293,9 @@
                 </div>
               </div>
 
-              <!-- P3: interior-photo-001 (4:5) -->
-              <div data-gallery-cat="bars" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('turners-seating')">
-                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- P3: interior-photo-001 (Wider Right Offset Plate) -->
+              <div data-gallery-cat="bars" data-orient-type="portrait" class="gallery-item col-span-7 mt-7 sm:mt-10 md:mt-0 md:shrink-0 md:w-[195px] md:snap-start group cursor-pointer" onclick="openLightbox('turners-seating')">
+                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/interior-photo-001.jpg"
                     alt="Sunlit Brick Lounge"
@@ -1286,9 +1308,9 @@
                 </div>
               </div>
 
-              <!-- P4: food-photo-002 (4:5) -->
-              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('turners-interior')">
-                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- P4: food-photo-002 (Wider Left Closing Plate) -->
+              <div data-gallery-cat="gastronomy" data-orient-type="portrait" class="gallery-item col-span-7 md:shrink-0 md:w-[195px] md:snap-start group cursor-pointer" onclick="openLightbox('turners-interior')">
+                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/food-photo-002.jpg"
                     alt="Artisan Cafe Bar & Terrace"
@@ -1301,9 +1323,9 @@
                 </div>
               </div>
 
-              <!-- P5: architecture-photo-002 (4:5) -->
-              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item w-full sm:shrink-0 sm:w-[195px] sm:snap-start group cursor-pointer" onclick="openLightbox('turners-coffee')">
-                <div class="aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border border-neutral-300 relative photo-frame shadow-xs">
+              <!-- P5: architecture-photo-002 (Staggered Right Closing Plate — Clean Gutter Below P3) -->
+              <div data-gallery-cat="hotels" data-orient-type="portrait" class="gallery-item col-span-5 mt-8 md:mt-0 md:shrink-0 md:w-[195px] md:snap-start group cursor-pointer" onclick="openLightbox('turners-coffee')">
+                <div class="aspect-[3/4] md:aspect-[4/5] w-full bg-[#000c24] rounded-none overflow-hidden border-0 md:border md:border-neutral-300 relative photo-frame shadow-none md:shadow-xs">
                   <img
                     src="./portfolio/public/architecture-photo-002.jpg"
                     alt="Heritage Facade Elevation"
@@ -1326,21 +1348,21 @@
       <section id="contact" class="py-14 sm:py-20 border-b border-neutral-200 bg-white fade-in-section">
         <div class="max-w-4xl mx-auto px-5 sm:px-10 lg:px-14">
           
-          <div class="text-center space-y-3.5 sm:space-y-4 mb-8 sm:mb-10 reveal-on-scroll">
+          <div class="text-left md:text-center space-y-3.5 md:space-y-4 mb-9 md:mb-10 reveal-on-scroll">
             <div class="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#cc0c2f] font-bold">Direct Booking &amp; Inquiry</div>
             <h2 class="section-mobile-h2 text-3xl sm:text-5xl font-serif text-[#001744] font-normal [text-wrap:balance]">
               Request a Hospitality Proposal
             </h2>
-            <p class="text-[15px] sm:text-sm text-neutral-600 max-w-lg mx-auto leading-relaxed">
+            <p class="text-[15px] sm:text-sm text-neutral-600 max-w-[34ch] md:max-w-lg mx-0 md:mx-auto leading-relaxed">
               Based in <strong>Ghent, Belgium</strong>. Request a 15-minute introductory call or submit your project details below.
             </p>
 
             <!-- Primary CTA Button: Request a 15-Min Discovery Call -->
-            <div class="pt-2 sm:pt-3 flex justify-center">
+            <div class="pt-2 md:pt-3 flex justify-start md:justify-center">
               <button
                 type="button"
                 onclick="openCallRequestModal()"
-                class="editorial-btn w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-md text-center group cursor-pointer"
+                class="editorial-btn w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-7 md:px-10 py-4 text-xs font-bold tracking-widest uppercase text-white bg-[#001744] hover:bg-[#cc0c2f] active:scale-[0.98] transition-all rounded-none shadow-none md:shadow-md text-center group cursor-pointer"
                 title="Request a 15-Min Discovery Call"
               >
                 <svg class="w-4 h-4 text-[#cc0c2f] group-hover:text-white transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1351,35 +1373,41 @@
               </button>
             </div>
 
-            <!-- Alternative Direct Contact Options -->
-            <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-6 text-xs font-mono font-medium text-[#001744]">
+            <!-- Alternative Direct Contact Options (Mobile: unboxed hairline rows · Desktop: boxed pills/buttons) -->
+            <div class="pt-4 md:pt-2 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center justify-start md:justify-center gap-0 md:gap-6 text-xs font-mono font-medium text-[#001744]">
               <a
                 href="https://wa.me/36202689010?text=Hello%20Levente,%20I'd%20like%20to%20discuss%20a%20shoot%20for%20my%20venue."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="editorial-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 bg-white border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-colors rounded-none shadow-2xs"
+                class="editorial-btn w-full md:w-auto min-h-[48px] md:min-h-[44px] inline-flex items-center justify-between md:justify-center gap-3 md:gap-2.5 px-0 md:px-4 py-3.5 md:py-2.5 bg-transparent md:bg-white border-0 border-t border-neutral-200 md:border md:border-neutral-300 md:hover:border-[#001744] md:hover:bg-neutral-50 transition-colors rounded-none shadow-none md:shadow-2xs"
               >
-                <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.1-.183.222-.261.299-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 1.006.896 1.488.987 1.705 1.074.217.087.346.072.476-.072.13-.145.563-.655.714-.88.151-.225.302-.188.508-.112.206.075 1.309.617 1.533.729.224.112.373.167.428.261.055.094.055.547-.089.952z"/>
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.977-1.396A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25c-1.636 0-3.15-.472-4.43-1.287l-.317-.201-2.955.828.84-2.87-.207-.33A8.204 8.204 0 013.75 12c0-4.556 3.694-8.25 8.25-8.25s8.25 3.694 8.25 8.25-3.694 8.25-8.25 8.25z"/>
-                </svg>
-                <span>WhatsApp / Direct Call: +36 20 268 9010</span>
+                <span class="inline-flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.1-.183.222-.261.299-.087.087-.179.182-.077.357.101.174.449.741.964 1.2 1.006.896 1.488.987 1.705 1.074.217.087.346.072.476-.072.13-.145.563-.655.714-.88.151-.225.302-.188.508-.112.206.075 1.309.617 1.533.729.224.112.373.167.428.261.055.094.055.547-.089.952z"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.977-1.396A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25c-1.636 0-3.15-.472-4.43-1.287l-.317-.201-2.955.828.84-2.87-.207-.33A8.204 8.204 0 013.75 12c0-4.556 3.694-8.25 8.25-8.25s8.25 3.694 8.25 8.25-3.694 8.25-8.25 8.25z"/>
+                  </svg>
+                  <span>WhatsApp / Direct Call: +36 20 268 9010</span>
+                </span>
+                <span class="md:hidden text-neutral-400 shrink-0" aria-hidden="true">→</span>
               </a>
 
               <a
                 href="mailto:sinka.levente.photography@gmail.com"
-                class="editorial-btn w-full sm:w-auto min-h-[44px] max-w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 bg-white border border-neutral-300 hover:border-[#001744] hover:bg-neutral-50 transition-colors rounded-none shadow-2xs"
+                class="editorial-btn w-full md:w-auto min-h-[48px] md:min-h-[44px] max-w-full inline-flex items-center justify-between md:justify-center gap-3 md:gap-2.5 px-0 md:px-4 py-3.5 md:py-2.5 bg-transparent md:bg-white border-0 border-y border-neutral-200 md:border md:border-neutral-300 md:hover:border-[#001744] md:hover:bg-neutral-50 transition-colors rounded-none shadow-none md:shadow-2xs"
               >
-                <svg class="w-4 h-4 text-[#cc0c2f] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span class="break-all sm:break-normal">Email: sinka.levente.photography@gmail.com</span>
+                <span class="inline-flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 text-[#cc0c2f] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span class="break-all sm:break-normal">Email: sinka.levente.photography@gmail.com</span>
+                </span>
+                <span class="md:hidden text-neutral-400 shrink-0" aria-hidden="true">→</span>
               </a>
             </div>
           </div>
 
-          <!-- Project Inquiry Form -->
-          <div class="max-w-2xl mx-auto bg-[#f8f9fa] p-5 sm:p-10 rounded-none border border-neutral-300 shadow-md reveal-on-scroll reveal-delay-1">
+          <!-- Project Inquiry Form (Mobile: unboxed editorial sheet with top navy rule · Desktop: framed card) -->
+          <div class="max-w-2xl mx-auto bg-transparent md:bg-[#f8f9fa] p-0 pt-7 md:p-10 rounded-none border-0 border-t-2 border-[#001744] md:border md:border-neutral-300 shadow-none md:shadow-md reveal-on-scroll reveal-delay-1">
             <div class="border-b border-neutral-200 pb-3 mb-6">
               <h3 class="font-serif text-xl sm:text-2xl text-[#001744] font-normal">
                 Project Inquiry Form
@@ -1494,10 +1522,10 @@
               </button>
             </form>
 
-            <div id="contactSuccess" class="hidden text-center py-8 space-y-4">
+            <div id="contactSuccess" class="hidden text-left md:text-center py-8 space-y-4">
               <div class="text-3xl font-serif text-[#cc0c2f]">Thank You</div>
               <h3 class="text-xl font-serif font-bold text-[#001744]">Inquiry Sent Successfully</h3>
-              <p class="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+              <p class="text-xs sm:text-sm text-neutral-600 max-w-md mx-0 md:mx-auto leading-relaxed">
                 Your inquiry has been delivered directly to Levente (<span class="font-mono text-[#001744] break-all">sinka.levente.photography@gmail.com</span>). You will receive a tailored response within 24 hours.
               </p>
               <button
@@ -1519,11 +1547,11 @@
     <footer class="bg-[#00122e] text-white font-sans border-t border-[#000c24]">
       <div class="max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
         
-        <!-- Main Footer Grid (3 Columns on Desktop, Stacked on Mobile) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8 items-start">
+        <!-- Main Footer Grid (3 Columns on Desktop, Hairline-Divided Colophon on Mobile) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-8 divide-y divide-white/10 md:divide-y-0 items-start">
           
           <!-- Column 1: Brand & Subline -->
-          <div class="space-y-2.5">
+          <div class="space-y-2.5 pb-6 md:pb-0">
             <div class="text-white text-base sm:text-lg font-bold tracking-tight">
               SL Photography
             </div>
@@ -1539,7 +1567,7 @@
           </div>
 
           <!-- Column 2: Direct Contact (Clean Sans/Mono Clickable Links) -->
-          <div class="space-y-2 sm:space-y-3">
+          <div class="space-y-2 sm:space-y-3 py-6 md:py-0">
             <div class="text-xs uppercase tracking-widest text-white font-bold">
               Direct Contact
             </div>
@@ -1567,7 +1595,7 @@
           </div>
 
           <!-- Column 3: Social Links (Instagram, LinkedIn, WhatsApp) -->
-          <div class="space-y-2 sm:space-y-3">
+          <div class="space-y-2 sm:space-y-3 pt-6 md:pt-0">
             <div class="text-xs uppercase tracking-widest text-white font-bold">
               Social &amp; Messaging
             </div>
@@ -1617,7 +1645,7 @@
         </div>
 
         <!-- Sub-footer -->
-        <div class="border-t border-neutral-800 pt-7 sm:pt-8 mt-8 sm:mt-12 text-center sm:text-left safe-pb">
+        <div class="border-t border-neutral-800 pt-7 sm:pt-8 mt-8 sm:mt-12 text-left safe-pb">
           <p class="text-xs text-neutral-400 font-sans tracking-normal">
             © 2026 SL Photography. All rights reserved.
           </p>
@@ -1859,8 +1887,7 @@
         });
       }
 
-      // 2. Category & Orientation Filter for Portfolio Archive (Strictly Unmixed Landscape & Portrait)
-      let currentArchiveCat = 'all';
+      // 2. Orientation Filter for Portfolio Archive (Strictly Unmixed Landscape & Portrait)
       let currentArchiveOrient = 'all';
 
       function scrollArchiveRow(rowId, delta) {
@@ -1880,29 +1907,15 @@
         applyArchiveFilters();
       }
 
-      function filterGallery(cat) {
-        currentArchiveCat = cat;
-        document.querySelectorAll('.cat-btn').forEach(btn => {
-          if (btn.getAttribute('data-cat') === cat) {
-            btn.className = 'cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors bg-[#001744] text-white rounded-none';
-          } else {
-            btn.className = 'cat-btn shrink-0 whitespace-nowrap min-h-[40px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 font-bold tracking-wider uppercase transition-colors text-neutral-600 hover:text-[#001744] rounded-none';
-          }
-        });
-        applyArchiveFilters();
-      }
-
       function applyArchiveFilters() {
         let visiblePortrait = 0;
         let visibleLandscape = 0;
 
         document.querySelectorAll('#portfolio .gallery-item').forEach(item => {
-          const itemCat = item.getAttribute('data-gallery-cat');
           const itemOrient = item.getAttribute('data-orient-type');
-          const catMatch = (currentArchiveCat === 'all') || (itemCat === currentArchiveCat);
           const orientMatch = (currentArchiveOrient === 'all') || (itemOrient === currentArchiveOrient);
 
-          if (catMatch && orientMatch) {
+          if (orientMatch) {
             item.classList.remove('hidden');
             if (itemOrient === 'portrait') visiblePortrait++;
             if (itemOrient === 'landscape') visibleLandscape++;
